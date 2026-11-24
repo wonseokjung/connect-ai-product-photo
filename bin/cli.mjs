@@ -50,7 +50,7 @@ async function runJob(input, out, extra = {}) {
   const rep = report(s), up = uploadList(s), gal = gallery(s);
   const bad = s.results.filter((r) => r.status !== 'ok').length;
   log('');
-  log(`  done: ${s.results.length} images in ${s.seconds.toFixed(1)} s${bad ? `, ${bad} to look at (report.md)` : ', every check passed'}`);
+  log(`  done: ${s.results.length} images in ${s.seconds.toFixed(1)} s${!s.results.length ? '' : bad ? `, ${bad} to look at (report.md)` : ', every check passed'}`);
   log(`  folders  ${s.outDir}/<product>/<platform>/`);
   for (const f of sheets) log(`  sheet    ${f}`);
   log(`  report   ${rep}`);
