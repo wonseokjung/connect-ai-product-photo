@@ -51,7 +51,7 @@ async function runJob(input, out, extra = {}) {
   const bad = s.results.filter((r) => r.status !== 'ok').length;
   const kept = s.results.length - s.made.length;
   log('');
-  log(`  done: ${s.made.length} new image(s) in ${s.seconds.toFixed(1)} s${!s.results.length ? '' : bad ? `, ${bad} to look at (report.md)` : ', every check passed'}`);
+  log(`  done: ${s.made.length} new image(s) in ${s.seconds.toFixed(1)} s${!s.made.length ? '' : bad ? `, ${bad} to look at (report.md)` : ', every check passed'}`);
   if (kept) log(dimmed(`  ${kept} image(s) from earlier runs into this folder are kept in the sheet, report and upload.json`));
   log(`  folders  ${s.outDir}/<product>/<platform>/`);
   for (const f of sheets) log(`  sheet    ${f}`);
@@ -65,6 +65,8 @@ async function runJob(input, out, extra = {}) {
     log(dimmed('  아직 안 끝났어요. 에이전트가 장면 사진을 만든 다음, 같은 명령을 한 번 더 돌리면 돼요.'));
   } else {
     log(dimmed('  다 됐어요. 폴더를 열어서 한번 보세요. 올리는 건 직접 확인하신 다음에만 해요.'));
+    if (engine === 'white' && s.made.some((r) => ['instagram', 'youtube', 'tiktok'].includes(r.channel)))
+      log(dimmed('  Social images in a scene instead of white: add --engine agent --themes silk (your agent\'s image tool) or --engine comfy. `themes` lists the scenes.'));
   }
   return {s, sheets, gal};
 }
