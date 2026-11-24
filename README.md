@@ -45,8 +45,8 @@ Then say "make product photos for coupang and instagram from my input folder".
 | Engine | What makes the picture | Cost | Time per image (measured) |
 |---|---|---|---|
 | `white` (default) | No AI. Your product on pure white with a soft shadow | 0 won | <!--t-white-->0.2 s, plus about 3 s per photo for the cutout<!--/t--> |
-| `agent` | The image tool inside your coding agent (Antigravity, Codex and others) | your subscription | depends on your agent |
-| `comfy` | Your own ComfyUI with a FLUX Klein model | 0 won, no limit | <!--t-comfy-->see docs/guide.md<!--/t--> |
+| `agent` | The image tool inside your coding agent (Antigravity, Codex and others) | your subscription | <!--t-agent-->about 45 s per scene with Codex, then about 12 s to finish<!--/t--> |
+| `comfy` | Your own ComfyUI with a FLUX Klein model | 0 won, no limit | <!--t-comfy-->about 90 to 130 s per scene on an M5 Max (16 steps)<!--/t--> |
 | `gemini` | Google's image model with your own API key | paid per image (about US$0.03 to 0.07) | depends on Google |
 
 ```bash

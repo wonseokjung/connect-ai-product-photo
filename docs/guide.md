@@ -97,7 +97,15 @@ Your own [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with a FLUX Klein 
 Model files go in ComfyUI's `models` folders: a FLUX Klein diffusion model (for example FLUX.2 [klein] 4B, Apache-2.0, about 13 GB of VRAM), its Qwen text encoder, the FLUX.2 VAE, and optionally `RealESRGAN_x4plus` for upscaling. We find them by name; set `COMFY_UNET`, `COMFY_CLIP`, `COMFY_CLIP_TYPE`, `COMFY_VAE`, `COMFY_UPSCALER` if your names differ. `doctor --comfy-url <url>` shows what it found.
 
 <!--timing-->
-Measured on one Mac Studio class machine (M5 Max, 64 GB) with ComfyUI on the GPU, 16 steps, one reference image: see the table in README once the showcase is measured.
+Measured on one Mac Studio (M5 Max) with ComfyUI on the GPU, FLUX.2 [klein] 4B, 16 steps, one reference image, 3 products:
+
+| Shape | Work size | One scene |
+|---|---|---|
+| square (1:1) | 1024x1024 | 88 to 125 s |
+| feed (4:5) | 912x1152 | 120 to 130 s |
+| story, TikTok (9:16) | 768x1360 | 105 to 130 s |
+
+Paste back, check and resize add about 1 s per platform image. One scene is shared by every platform with the same shape, theme and product size. On a smaller Mac, expect slower; `--steps 8` halves the time with softer detail.
 <!--/timing-->
 
 ### gemini

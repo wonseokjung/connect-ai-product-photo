@@ -36,7 +36,9 @@ SERIF = lambda s: font([("/System/Library/Fonts/Supplemental/Didot.ttc", 0)], s)
 def out_file(prod, platform, theme=None):
     pat = os.path.join(SHOW, prod, "out", prod, platform, f"{prod}_{platform}_{theme or '*'}.jpg")
     hits = sorted(glob.glob(pat))
-    return hits[0] if hits else None
+    st = statuses()
+    good = [h for h in hits if st.get(os.path.basename(h), ("ok",))[0] == "ok"]
+    return (good or hits or [None])[0]
 
 
 def photo(prod):
@@ -259,8 +261,45 @@ def hero():
     shutil.rmtree(tmp)
 
 
+def statuses():
+    import re
+    st = {}
+    for f in glob.glob(os.path.join(SHOW, "*.log")):
+        for line in open(f):
+            m = re.match(r"\s*(ok|CHECK|FAIL)\s+(\S+\.jpg).*?(?:IoU ([\d.]+))?\s*$", line)
+            if m:
+                st[os.path.basename(m.group(2))] = (m.group(1), m.group(3))
+    return st
+
+
+def caught():
+    """Images the check flagged: shown on the page as proof the check works, never in the gallery."""
+    st = statuses()
+    out = []
+    for name, (s, iou) in sorted(st.items()):
+        if s == "ok":
+            continue
+        hits = glob.glob(os.path.join(SHOW, "*", "out", "*", "*", name))
+        if not hits:
+            continue
+        im = Image.open(hits[0]).convert("RGB")
+        im.thumbnail((1000, 1000))
+        d = ImageDraw.Draw(im)
+        f = font(["SFNSMono.ttf", "Menlo.ttc"], 26)
+        txt = f"{s}  placement IoU {iou}" if iou else s
+        w = d.textlength(txt, font=f)
+        d.rounded_rectangle([18, 18, 18 + w + 28, 18 + 46], 10, fill=(11, 10, 9))
+        d.text((32, 27), txt, font=f, fill=(242, 180, 90))
+        im.save(os.path.join(OUT, "caught_" + name), quality=88)
+        out.append(("caught_" + name, iou))
+    return out
+
+
 def gallery():
+    st = statuses()
     for f in glob.glob(os.path.join(SHOW, "*", "out", "*", "*", "*.jpg")):
+        if st.get(os.path.basename(f), ("ok",))[0] != "ok":
+            continue
         im = Image.open(f).convert("RGB")
         im.thumbnail((720, 720))
         im.save(os.path.join(OUT, "gallery", os.path.basename(f)), quality=84)
@@ -271,6 +310,11 @@ def gallery():
             im.thumbnail((1800, 1800))
             im.save(os.path.join(OUT, f"sheet_{p}.jpg"), quality=84)
     shutil.copy(os.path.join(OUT, "sheet_orange-juice.jpg"), os.path.join(OUT, "sheet.jpg"))
+    ag = glob.glob(os.path.join(SHOW, "agent_codex", "out", "orange-juice", "instagram_square", "*.jpg"))
+    if ag:
+        im = Image.open(ag[0]).convert("RGB")
+        im.thumbnail((720, 720))
+        im.save(os.path.join(OUT, "agent_codex.jpg"), quality=86)
     for p in ["orange-juice", "sage-mug", "cedar-candle"]:
         im = Image.open(photo(p)).convert("RGB")
         im.thumbnail((720, 720))
@@ -282,6 +326,7 @@ if __name__ == "__main__":
     label_zoom(); print("label_zoom")
     tree(); print("tree")
     gallery(); print("gallery")
+    print("caught", caught())
     hero(); print("hero")
 
 
@@ -338,6 +383,10 @@ def page(timing):
     pair_html = "".join(
         f'<div class="pair"><div class="ims"><img loading="lazy" src="showcase/gallery/{p}_phone.jpg" alt="{p} phone photo"><img loading="lazy" src="showcase/gallery/{p}_{pl}_{t}.jpg" alt="{p} {pl}"></div><p>{p}: phone photo, then <code>{pl}</code> with the {t} scene</p></div>'
         for p, pl, t in pairs if os.path.exists(os.path.join(OUT, "gallery", f"{p}_{pl}_{t}.jpg")))
+    caught_imgs = sorted(f for f in os.listdir(OUT) if f.startswith("caught_"))
+    caught_html = "".join(f'<img class="wide" loading="lazy" src="showcase/{f}" alt="flagged image">' for f in caught_imgs[:2])
+    caught_sec = (f'<h2>The check caught this</h2><div class="two">{caught_html}<div><p>In the showcase run the model drew a second bottle behind the real one. The label check still passed, because the front bottle is your real pixels, but the placement check saw the extra shape and marked the image CHECK. It went into <code>report.md</code>, not into the gallery below. You look, then run that scene again or drop it.</p></div></div>' if caught_imgs else "")
+    agent_sec = ('<h2>Engine agent: the image tool you already pay for</h2><div class="two"><img class="wide" loading="lazy" src="showcase/agent_codex.jpg" alt="scene made by Codex image tool"><div><p>The same juice, with the scene made by Codex\'s own image tool inside a ChatGPT subscription. Our tool wrote the canvas and the prompt, Codex made <code>scene.png</code>, and the second run pasted the real label back and checked it: label error 0, placement IoU 0.99. About 45 s for the agent, 12 s for the finish.</p></div></div>' if os.path.exists(os.path.join(OUT, "agent_codex.jpg")) else "")
     grid = "".join(f'<figure><img loading="lazy" src="showcase/gallery/{f}" alt="{f}"><figcaption>{f}</figcaption></figure>' for f in gal)
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -364,9 +413,10 @@ def page(timing):
 <p>Image models redraw small text, so a label comes back blurred or misspelled. Here the AI only makes the background. Your real product pixels go back on top, and every image is checked: the average pixel difference inside the product, and how well the product lines up with where it was placed.</p>
 <table><tr><th>Engine</th><th>Cost</th><th>Time per image</th></tr>
 <tr><td><code>white</code></td><td>0 won</td><td>{timing['white']}</td></tr>
-<tr><td><code>agent</code></td><td>your subscription</td><td>your agent's image tool</td></tr>
+<tr><td><code>agent</code></td><td>your subscription</td><td>{timing['agent']}</td></tr>
 <tr><td><code>comfy</code></td><td>0 won, no limit</td><td>{timing['comfy']}</td></tr>
 <tr><td><code>gemini</code></td><td>paid per image, your key</td><td>Google's speed</td></tr></table></div></div>
+{caught_sec}{agent_sec}
 <h2>What you get</h2>
 <div class="two"><img class="wide" src="showcase/tree.png" alt="folder tree"><img class="wide" src="showcase/sheet.jpg" alt="contact sheet"></div>
 <h2>Every image from the showcase run</h2><div class="grid">{grid}</div>
@@ -390,7 +440,8 @@ def timing_from_logs():
             if m:
                 scenes.append(float(m.group(3)))
     comfy = f"{min(scenes):.0f} to {max(scenes):.0f} s per scene (average {sum(scenes)/len(scenes):.0f} s, {len(scenes)} scenes), on one M5 Max Mac" if scenes else "see guide"
-    return {"white": "about 0.2 s per image, plus about 3 s per photo for the cutout (CPU)", "comfy": comfy}
+    return {"white": "about 0.2 s per image, plus about 3 s per photo for the cutout (CPU)", "comfy": comfy,
+            "agent": "about 45 s per scene with Codex, then about 12 s to finish"}
 
 
 if __name__ == "__main__":

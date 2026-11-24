@@ -45,8 +45,8 @@ npx connect-ai-product-photo install-skill
 | 엔진 | 그림은 누가 | 비용 | 장당 시간 (직접 잰 값) |
 |---|---|---|---|
 | `white` (기본) | AI 없이, 흰 배경에 자연스러운 그림자 | 0원 | <!--t-white-->0.2초, 누끼는 사진 한 장에 3초 정도<!--/t--> |
-| `agent` | 쓰시는 코딩 에이전트 안에 있는 이미지 도구 (Antigravity, Codex 같은 거요) | 쓰시는 구독 안에서 | 에이전트마다 달라요 |
-| `comfy` | 내 컴퓨터의 ComfyUI + FLUX Klein 모델 | 0원, 무제한 | <!--t-comfy-->docs/guide.ko.md 참고<!--/t--> |
+| `agent` | 쓰시는 코딩 에이전트 안에 있는 이미지 도구 (Antigravity, Codex 같은 거요) | 쓰시는 구독 안에서 | <!--t-agent-->Codex로 장면 하나에 45초 정도, 마무리 12초 정도<!--/t--> |
+| `comfy` | 내 컴퓨터의 ComfyUI + FLUX Klein 모델 | 0원, 무제한 | <!--t-comfy-->M5 Max에서 장면 하나에 90~130초 (16스텝)<!--/t--> |
 | `gemini` | 내 API 키로 쓰는 구글 이미지 모델 | 장당 유료 (약 0.03~0.07달러) | 구글 쪽 속도에 따라 달라요 |
 
 ```bash
