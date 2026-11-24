@@ -11,7 +11,7 @@ process.removeAllListeners('warning');
 process.on('warning', (w) => { if (w.name !== 'ExperimentalWarning') console.error(w.message); });
 
 const argv = process.argv.slice(2);
-const VALUE_FLAGS = ['input', 'for', 'engine', 'themes', 'out', 'cutout', 'model', 'comfy-url', 'steps', 'agent', 'dir', 'config'];
+const VALUE_FLAGS = ['input', 'for', 'engine', 'themes', 'out', 'cutout', 'model', 'comfy-url', 'steps', 'retries', 'agent', 'dir', 'config'];
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => {
   const i = argv.indexOf('--' + n);
@@ -42,7 +42,7 @@ async function runJob(input, out, extra = {}) {
   if (engine === 'gemini') log(`  engine gemini: ${(await import('../lib/engines/gemini.mjs')).PRICE_NOTE}. Images carry Google's SynthID watermark.`);
   const s = await run({
     input, out, engine, for: opt('for', 'all'), themes: opt('themes'), cutout: opt('cutout', 'birefnet'), model: opt('model', 'lite'),
-    comfyUrl: opt('comfy-url'), lightmatch: flag('lightmatch'), upscale: !flag('no-upscale'), steps: Number(opt('steps', '16')),
+    comfyUrl: opt('comfy-url'), lightmatch: flag('lightmatch'), upscale: !flag('no-upscale'), steps: Number(opt('steps', '16')), retries: opt('retries') != null ? Number(opt('retries')) : undefined,
     paidOk: flag('paid-ok'), configDir: opt('config'),
   });
   const sheets = [];

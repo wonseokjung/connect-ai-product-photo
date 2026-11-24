@@ -37,6 +37,7 @@ npx connect-ai-product-photo run my-shop --for coupang,instagram
 | `--no-upscale` | comfy only: plain resize instead of RealESRGAN |
 | `--paid-ok` | needed for `--engine gemini` |
 | `--steps 16` | comfy only: sampling steps |
+| `--retries 1` | comfy: when the placement check fails, make the scene again with another seed and keep the better one (default 1; 0 turns it off). Agent and gemini never retry on their own |
 | `--no-open` | do not open the sheet at the end |
 
 Other commands: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`, `remove-skill`.
@@ -156,6 +157,6 @@ Where the sizes come from: Coupang's main image rules come from a reprint of Cou
 | `no product found` | the product is too small or blends into the background: crop closer, or try `--model full` |
 | a hole in a glass bottle | glass is hard to cut out: `--model full`, or a photo on a plain background |
 | FAIL label error | something drew over the product; send us the photo, it is a bug |
-| CHECK IoU | the scene moved the product or put something in front: try another theme, or the agent makes that scene again |
+| CHECK IoU | the scene moved the product, put something in front or drew a second copy. comfy already tried one more seed. Try another theme, or delete that `scene_*.png` in `out/_work/<product>` and run again with `--retries 2`, or have the agent make that scene again |
 | ComfyUI is not answering | start ComfyUI, then `doctor --comfy-url http://127.0.0.1:<port>` |
 | HEIC skipped | export as JPG |

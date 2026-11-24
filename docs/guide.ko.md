@@ -37,6 +37,7 @@ npx connect-ai-product-photo run my-shop --for coupang,instagram
 | `--no-upscale` | comfy 전용. RealESRGAN 대신 그냥 크기 조정 |
 | `--paid-ok` | `--engine gemini` 쓸 때 꼭 넣어야 돼요 (유료라서요) |
 | `--steps 16` | comfy 전용. 샘플링 스텝 수 |
+| `--retries 1` | comfy 전용. 위치 검사에 걸리면 다른 시드로 장면을 한 번 더 만들고 더 나은 걸 써요 (기본 1, 0이면 안 해요). agent랑 gemini는 알아서 다시 만들지 않아요 |
 | `--no-open` | 끝나고 한눈시트를 안 열어요 |
 
 다른 명령: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`, `remove-skill`.
