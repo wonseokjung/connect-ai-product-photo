@@ -285,7 +285,7 @@ def caught():
         im = Image.open(hits[0]).convert("RGB")
         im.thumbnail((1000, 1000))
         d = ImageDraw.Draw(im)
-        f = font(["SFNSMono.ttf", "Menlo.ttc"], 26)
+        f = MONO(26)
         txt = f"{s}  placement IoU {iou}" if iou else s
         w = d.textlength(txt, font=f)
         d.rounded_rectangle([18, 18, 18 + w + 28, 18 + 46], 10, fill=(11, 10, 9))
