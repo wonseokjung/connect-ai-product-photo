@@ -61,7 +61,7 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 
 ## 올리기
 
-`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어보게 만들어 뒀어요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 여기서는 바로 올리실 수 있게 폴더까지만 준비해 드리는 거예요.
+`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung/connect-ai-marketer)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어보게 만들어 뒀어요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 여기서는 바로 올리실 수 있게 폴더까지만 준비해 드리는 거예요.
 
 ---
 
@@ -77,3 +77,17 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 제가 이런 AI 직원을 하나씩 만들어서 다 공개하고 있거든요. 만드는 법은 유튜브랑 강의에서 보여 드려요.<br>
 <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">비주얼 바이브코딩</a> · <a href="https://github.com/wonseokjung">다른 오픈소스</a></td>
 </tr></table>
+
+<!-- team:start -->
+## CONNECT AI LAB의 AI 직원들
+
+AI 직원을 하나씩 오픈소스로 만들고 있어요. 필요한 직원부터 데려가 쓰세요.
+
+<table>
+<tr><td width="34%" valign="top"><b>사업 해부 직원</b><br><a href="https://github.com/wonseokjung/reversebusiness"><code>reversebusiness</code></a></td><td valign="top">사업 웹사이트 주소 하나 주면 그 사업이 어떻게 돈 버는지 읽어 줘요.</td></tr>
+<tr><td width="34%" valign="top"><b>영상 편집 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-video-motion"><code>connect-ai-video-motion</code></a></td><td valign="top">내 영상을 주면 몸을 피해서 빈자리에 모션그래픽을 넣어 줘요.</td></tr>
+<tr><td width="34%" valign="top"><b>모션그래픽 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-motion"><code>connect-ai-motion</code></a></td><td valign="top">글 몇 줄 주면 모션그래픽 영상을 만들어 줘요. 찍은 영상은 없어도 돼요.</td></tr>
+<tr><td width="34%" valign="top"><b>마케팅팀</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">내 브라우저에서 24시간 댓글, 리스닝, 업로드를 맡아요.</td></tr>
+<tr><td width="34%" valign="top"><b>상품사진 직원</b> · <b>지금 보는 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-product-photo"><code>connect-ai-product-photo</code></a></td><td valign="top">휴대폰으로 찍은 상품 사진을 주면 플랫폼마다 올릴 사진을 폴더로 만들어 줘요.</td></tr>
+</table>
+<!-- team:end -->
