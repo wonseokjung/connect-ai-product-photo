@@ -42,7 +42,7 @@ Talk to the user in their language.
 `out/upload.json` lists, per product and platform: files, a caption draft, `status: needs human OK`, and who posts. The CONNECT AI LAB marketing agent `connect-ai-marketer` (in Ego Lite) can read it and post to Instagram, YouTube and TikTok, asking the user before every single post. Marketplace items say "by hand": the user registers products in the seller center.
 
 ## Examples the user may say
-- "input 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘" -> `run <folder> --for coupang,instagram` (white), then offer scenes for Instagram with `--engine agent` or `comfy`.
+- "이 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘" -> `run <folder> --for coupang,instagram` (white), then offer scenes for Instagram with `--engine agent` or `comfy`.
 - "흰 배경으로 누끼만 따 줘" -> `run <folder> --for coupang_main`.
 - "실크 배경으로 인스타 피드용 만들어 줘" -> `run <folder> --for instagram_feed --engine agent --themes silk`.
 - "make TikTok and YouTube thumbnail images of my candle on stone" -> `run <folder> --for tiktok,youtube_thumb --engine comfy --themes stone`.

@@ -406,7 +406,7 @@ def page(timing):
 <meta name="description" content="Your AI product photo employee. Phone photos in, platform folders out. Open source by CONNECT AI LAB.">
 <style>{PAGE_CSS}</style></head><body><div class="wrap">
 <header><div class="brand"><b>CONNECT AI LAB</b> · open source</div>
-<nav><a href="https://github.com/wonseokjung">GitHub</a><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a><a href="https://www.aicitybuilders.com/vibecoding">Course</a></nav></header>
+<nav><a href="https://github.com/wonseokjung/connect-ai-product-photo">GitHub</a><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a><a href="https://www.aicitybuilders.com/vibecoding">Course</a></nav></header>
 <section class="hero"><div>
 <div class="kicker">Open source by CONNECT AI LAB</div>
 <h1>Phone photos in.<br><em>Platform folders out.</em></h1>
@@ -433,7 +433,7 @@ def page(timing):
 <div class="two"><img class="wide" src="showcase/tree.png" alt="folder tree"><img class="wide" src="showcase/sheet.jpg" alt="contact sheet"></div>
 <h2>Every image from the showcase run</h2><div class="grid">{grid}</div>
 <h2>Ask your agent</h2>
-<div class="agent"><q>make product photos for coupang and instagram from my input folder</q><button data-copy="make product photos for coupang and instagram from my input folder">Copy prompt</button></div>
+<div class="agent"><q>make product photos for coupang and instagram from the photos in this folder</q><button data-copy="make product photos for coupang and instagram from the photos in this folder">Copy prompt</button></div>
 <footer><img src="brand/jay.jpg" alt="AI Mentor Jay"><p><b>Made by AI Mentor Jay</b> · CONNECT AI LAB<br>I build AI employees like this one in the open, one by one.<br><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">Visual Vibe Coding</a> · <a href="https://github.com/wonseokjung">More open source</a> · MIT</p></footer>
 </div>
 <script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{{try{{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';b.classList.add('done');setTimeout(()=>{{b.textContent=b.dataset.copy.startsWith('npx')?'Copy':'Copy prompt';b.classList.remove('done')}},1600)}}catch(e){{}}}})</script>

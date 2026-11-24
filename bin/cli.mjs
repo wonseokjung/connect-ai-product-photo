@@ -62,7 +62,7 @@ async function runJob(input, out, extra = {}) {
     log('');
     log(gold(`  ${s.pending.length} scene(s) are waiting for your agent.`) + ` List: ${s.jobsFile}`);
     log('  Not finished yet: your agent makes each scene.png with its own image tool, then you run this same command again.');
-    log(dimmed('  아직 안 끝났어요. 에이전트가 장면 사진을 만든 다음, 같은 명령을 한 번 더 돌리면 돼요.'));
+    log(dimmed('  여기서 끝이 아니에요. 에이전트가 배경 사진을 다 만들고 나면, 방금 그 명령을 한 번만 더 돌려 주세요.'));
   } else {
     log(dimmed('  다 됐어요. 폴더를 열어서 한번 보세요. 올리는 건 직접 확인하신 다음에만 해요.'));
     if (engine === 'white' && s.made.some((r) => ['instagram', 'youtube', 'tiktok'].includes(r.channel)))
@@ -161,7 +161,7 @@ async function main() {
       hello();
       const {installSkill} = await import('../lib/install.mjs');
       const list = installSkill({agent: opt('agent', 'all'), dir: opt('dir'), project: flag('project'), dryRun: flag('dry-run')});
-      if (list.some((t) => t.done)) log(`\n  Open a new chat in your agent and say: "${gold('make product photos for coupang and instagram from my input folder')}"` + dimmed('\n  한국어로는 이렇게 말해 보세요: "input 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘"'));
+      if (list.some((t) => t.done)) log(`\n  Put your phone photos in a folder, open a new chat in your agent there, and say: "${gold('make product photos for coupang and instagram from the photos in this folder')}"` + dimmed('\n  사진을 폴더에 넣고 그 폴더에서 에이전트를 열어서 "이 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘" 라고 말해 보세요'));
       return;
     }
     case 'remove-skill': {

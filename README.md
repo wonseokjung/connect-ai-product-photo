@@ -17,7 +17,7 @@
 npx connect-ai-product-photo demo
 ```
 
-Three example phone photos become 30 platform images, and the sheet opens by itself. No AI and no account needed. You need Node.js 20.9 or newer; the first run downloads the cutout model once (224 MB).
+Three example phone photos become 30 platform images, and the sheet opens by itself. No AI and no account needed. You need Node.js 20.9 or newer. The first time, npx asks to install the package (press y) and the cutout model downloads once (224 MB), so give it a minute.
 
 With your agent (Claude Code, Codex, Antigravity, Cursor):
 
@@ -25,7 +25,7 @@ With your agent (Claude Code, Codex, Antigravity, Cursor):
 npx connect-ai-product-photo install-skill
 ```
 
-Then say "make product photos for coupang and instagram from my input folder".
+Put your phone photos in a folder, open your agent in that folder, and say "make product photos for coupang and instagram from the photos in this folder".
 
 ## What you get
 
