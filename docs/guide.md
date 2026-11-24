@@ -36,6 +36,7 @@ npx connect-ai-product-photo run my-shop --for coupang,instagram
 | `--lightmatch` | comfy only: one more pass that matches the light on the product edge (about doubles the time) |
 | `--no-upscale` | comfy only: plain resize instead of RealESRGAN |
 | `--paid-ok` | needed for `--engine gemini` |
+| `--steps 16` | comfy only: sampling steps |
 | `--no-open` | do not open the sheet at the end |
 
 Other commands: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`, `remove-skill`.
@@ -52,7 +53,7 @@ Other commands: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`
 8. **Check.** Label error and placement IoU, plus the main image rules for marketplace main images. Anything off is in `report.md`.
 9. **Sheet.** `out/<product>/sheet.jpg`.
 
-One scene is reused for every platform with the same shape, so `instagram_square` and `youtube_community` cost one scene. Scenes are kept in `out/_work`, so running again after a change is free.
+Platforms share a scene when the theme, the shape and the product size match, so `instagram_square` and `youtube_community` cost one scene. Scenes are kept in `out/_work`: running again with the same photo, theme and size makes no new scene (a new photo, note or theme does).
 
 ## 4. Output
 

@@ -21,7 +21,7 @@ Talk to the user in their language.
 1. Make a project folder: `node <kit>/bin/cli.mjs init <folder>`. Put the photos in `<folder>/input/`: one photo per product, named after the product (`orange-juice.jpg`), or one folder per product with several angles (`orange-juice/front.jpg`, `orange-juice/side.jpg`). A line in `orange-juice.txt` (or `note.txt` in the folder) describes the product in English for the AI scenes, for example `a glass carafe of orange juice with a cream paper label`.
 2. Ask which platforms (default all). `node <kit>/bin/cli.mjs platforms` lists them.
 3. Pick the engine:
-   - `white` (default): pure white with a soft shadow. No AI, no cost. Always right for marketplace main images.
+   - `white` (default): pure white with a soft shadow. No AI, no cost. The safe choice for marketplace main images (still check the marketplace's current rules).
    - `agent`: you make the scenes with your own image tool (Antigravity, Codex and others have one). See the next section.
    - `comfy`: the user's own ComfyUI with a FLUX Klein model. `doctor --comfy-url <url>` shows if it is ready.
    - `gemini`: only on request, paid.

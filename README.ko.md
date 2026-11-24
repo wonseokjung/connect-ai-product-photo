@@ -17,7 +17,7 @@
 npx connect-ai-product-photo demo
 ```
 
-예제 휴대폰 사진 세 장으로 돌려 보시면, 20초 정도면 플랫폼용 사진 30장이 나와요. AI도 계정도 필요 없거든요. 처음 쓰실 때 한 번만 누끼 모델(224 MB)을 받아요.
+예제 휴대폰 사진 세 장으로 돌려 보시면 플랫폼용 사진 30장이 나오고, 한눈시트가 저절로 열려요. AI도 계정도 필요 없거든요. Node.js 20.9 이상만 있으면 되고, 처음 쓰실 때 한 번만 누끼 모델(224 MB)을 받아요.
 
 에이전트(Claude Code, Codex, Antigravity, Cursor)에서 쓰시려면 이렇게 하시면 돼요.
 
@@ -31,7 +31,7 @@ npx connect-ai-product-photo install-skill
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/showcase/tree.png" width="100%" alt="상품마다, 플랫폼마다 폴더 하나"><br><b>상품마다, 플랫폼마다 폴더 하나</b><br><sub>파일 이름에 플랫폼 이름이 들어가요.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/tree.png" width="100%" alt="상품마다, 플랫폼마다 폴더 하나"><br><b>상품마다, 플랫폼마다 폴더 하나</b><br><sub>파일 이름에 상품, 플랫폼, 장면 이름이 들어가요.</sub></td>
 <td width="50%" valign="top"><img src="docs/showcase/before_after.jpg" width="100%" alt="휴대폰 사진, 그리고 장면"><br><b>휴대폰 사진, 그리고 장면</b><br><sub>내 ComfyUI로, 0원에 무제한이에요.</sub></td>
 </tr>
 <tr>
@@ -50,6 +50,7 @@ npx connect-ai-product-photo install-skill
 | `gemini` | 내 API 키로 쓰는 구글 이미지 모델 | 장당 유료 (약 0.03~0.07달러) | 구글 쪽 속도에 따라 달라요 |
 
 ```bash
+npx connect-ai-product-photo init my-shop        # 그다음 my-shop/input 에 사진을 넣으세요
 npx connect-ai-product-photo run my-shop --for coupang,instagram
 npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
 ```
@@ -60,11 +61,11 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 
 ## 올리기
 
-`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어봐요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 여기서는 바로 올리실 수 있게 폴더까지만 준비해 드리는 거예요.
+`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어보게 만들어 뒀어요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 여기서는 바로 올리실 수 있게 폴더까지만 준비해 드리는 거예요.
 
 ---
 
-명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요.
+명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요. 저장소를 받으셨으면 `npm install` 하고 `npm test` 해 보시면 돼요.
 
 라이선스는 MIT예요. 누끼 모델 BiRefNet도 MIT인데, 패키지에 들어 있지 않고 처음 쓰실 때 받는 거예요. FLUX 모델은 라이선스가 따로 있고, Gemini로 만든 사진에는 구글 SynthID 워터마크가 들어가요. 자세한 건 [NOTICE.md](NOTICE.md)에 있어요.
 

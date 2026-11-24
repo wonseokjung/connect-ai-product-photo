@@ -17,7 +17,7 @@
 npx connect-ai-product-photo demo
 ```
 
-Three example phone photos become 30 platform images in about 20 seconds. No AI and no account needed. The first run downloads the cutout model once (224 MB).
+Three example phone photos become 30 platform images, and the sheet opens by itself. No AI and no account needed. You need Node.js 20.9 or newer; the first run downloads the cutout model once (224 MB).
 
 With your agent (Claude Code, Codex, Antigravity, Cursor):
 
@@ -31,7 +31,7 @@ Then say "make product photos for coupang and instagram from my input folder".
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/showcase/tree.png" width="100%" alt="One folder per product, one per platform"><br><b>One folder per product, one per platform</b><br><sub>Each file is named after its platform.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/tree.png" width="100%" alt="One folder per product, one per platform"><br><b>One folder per product, one per platform</b><br><sub>Each file is named after its product, platform and scene.</sub></td>
 <td width="50%" valign="top"><img src="docs/showcase/before_after.jpg" width="100%" alt="Phone photo, then the scene"><br><b>Phone photo, then the scene</b><br><sub>Your ComfyUI, 0 won, no limit.</sub></td>
 </tr>
 <tr>
@@ -50,6 +50,7 @@ Then say "make product photos for coupang and instagram from my input folder".
 | `gemini` | Google's image model with your own API key | paid per image (about US$0.03 to 0.07) | depends on Google |
 
 ```bash
+npx connect-ai-product-photo init my-shop        # then put your photos in my-shop/input
 npx connect-ai-product-photo run my-shop --for coupang,instagram
 npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
 ```
@@ -60,11 +61,11 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 
 ## Posting
 
-`out/upload.json` lists every image with a caption draft and the status "needs human OK". Hand it to [connect-ai-marketer](https://github.com/wonseokjung), our marketing agent in Ego Lite. It posts to Instagram, YouTube and TikTok, and asks you before every post. Coupang and SmartStore you upload yourself; this tool only gets the folder ready.
+`out/upload.json` lists every image with a caption draft and the status "needs human OK". Hand it to [connect-ai-marketer](https://github.com/wonseokjung), our marketing agent in Ego Lite. It is built to post to Instagram, YouTube and TikTok and to ask you before every post. Coupang and SmartStore you upload yourself; this tool only gets the folder ready.
 
 ---
 
-Every command and option is in [docs/guide.md](docs/guide.md).
+Every command and option is in [docs/guide.md](docs/guide.md). From a clone: `npm install`, then `npm test`.
 
 This project is MIT. The cutout model BiRefNet is MIT; it is downloaded on first use, never bundled. FLUX models have their own licences, and Gemini images carry Google's SynthID watermark. The details are in [NOTICE.md](NOTICE.md).
 
