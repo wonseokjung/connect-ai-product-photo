@@ -71,7 +71,7 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 
 Every command and option is in [docs/guide.md](docs/guide.md). From a clone: `npm install`, then `npm test`.
 
-This project is MIT. The cutout model BiRefNet is MIT; it is downloaded on first use, never bundled. FLUX models have their own licences, and Gemini images carry Google's SynthID watermark. The details are in [NOTICE.md](NOTICE.md).
+This project is MIT with the Commons Clause. Use it, change it, share it, and use it for your own shop's photos. Do not sell it, sell access to it, or sell a paid service built mainly on it. See [LICENSE](LICENSE). The cutout model BiRefNet is MIT; it is downloaded on first use, never bundled. FLUX models have their own licences, and Gemini images carry Google's SynthID watermark. The details are in [NOTICE.md](NOTICE.md).
 
 If you want to build tools like this with your own AI agent, I show you how in [Visual Vibe Coding](https://www.aicitybuilders.com/vibecoding).
 

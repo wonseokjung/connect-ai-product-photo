@@ -71,7 +71,7 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 
 명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요. 저장소를 받으셨으면 `npm install` 하고 `npm test` 해 보시면 돼요.
 
-라이선스는 MIT예요. 누끼 모델 BiRefNet도 MIT인데, 패키지에 들어 있지 않고 처음 쓰실 때 받는 거예요. FLUX 모델은 라이선스가 따로 있고, Gemini로 만든 사진에는 구글 SynthID 워터마크가 들어가요. 자세한 건 [NOTICE.md](NOTICE.md)에 있어요.
+라이선스는 MIT + Commons Clause예요. 쓰고, 고치고, 나눠도 되고, 내 가게 상품 사진에 써도 돼요. 이 코드를 팔거나, 이 코드로 유료 서비스를 파는 건 안 돼요. 자세한 건 [LICENSE](LICENSE)에 있어요. 누끼 모델 BiRefNet도 MIT인데, 패키지에 들어 있지 않고 처음 쓰실 때 받는 거예요. FLUX 모델은 라이선스가 따로 있고, Gemini로 만든 사진에는 구글 SynthID 워터마크가 들어가요. 자세한 건 [NOTICE.md](NOTICE.md)에 있어요.
 
 이런 도구를 내 AI 에이전트로 직접 만드는 법은 [비주얼 바이브코딩](https://www.aicitybuilders.com/vibecoding)에서 알려 드려요.
 
