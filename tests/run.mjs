@@ -153,6 +153,18 @@ async function photoFile(dir, name, opts) {
   assert.equal(P.statusOf({label_error: 0.4, iou: 0.97}), 'ok');
   ok('label check: IoU 1 for the same place, under 0.85 when the AI moved it (status check), label error over 3 fails');
 
+  // ghost outline: the same product plus a copy peeking out 8 % to the right and up
+  assert.equal(C.ghostArea(a, a, W, H), 0);
+  const ghosted = new Uint8Array(a);
+  const bb = I.bbox(a, W, H), dx = Math.round(bb.w * 0.08), dy = Math.round(bb.h * 0.05);
+  for (let y = dy; y < H; y++) for (let x = 0; x < W - dx; x++) if (a[y * W + x] > 127) ghosted[(y - dy) * W + x + dx] = 255;
+  const gh = C.ghostArea(ghosted, a, W, H), gi = C.iou(ghosted, a);
+  assert.ok(gh > P.LIMITS.ghost, `ghost ${gh}`);
+  const soft = I.morph(a, W, H, 2, 'max');
+  assert.equal(C.ghostArea(soft, a, W, H), 0, 'a slightly soft edge is not a ghost');
+  assert.equal(P.statusOf({label_error: 0.2, iou: 0.95, ghost: gh}), 'check');
+  ok(`ghost check: a copy peeking out behind is caught (ghost ${(100 * gh).toFixed(1)} %, IoU ${gi.toFixed(2)}); a soft edge is not`);
+
   const white = await C.whiteStudio(cut, 1000, 1000, {fill: 0.84});
   const mc = C.mainImageCheck(white.image, white.layer);
   assert.deepEqual([mc.white_edges, mc.whole_product, mc.centred], [true, true, true]);

@@ -37,7 +37,7 @@ npx connect-ai-product-photo run my-shop --for coupang,instagram
 | `--no-upscale` | comfy only: plain resize instead of RealESRGAN |
 | `--paid-ok` | needed for `--engine gemini` |
 | `--steps 16` | comfy only: sampling steps |
-| `--retries 1` | comfy: when the placement check fails, make the scene again with another seed and keep the better one (default 1; 0 turns it off). Agent and gemini never retry on their own |
+| `--retries 1` | comfy: when the placement or ghost check fails, make the scene again with another seed and keep the better one (default 1; 0 turns it off). Agent and gemini never retry on their own |
 | `--no-open` | do not open the sheet at the end |
 
 Other commands: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`, `remove-skill`.
@@ -51,7 +51,7 @@ Other commands: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`
 5. **Paste back.** Your real product pixels go back on top, edge feathered by about 1 px. The label is your photo, not a drawing.
 6. **Light match** (optional, comfy). A second pass, used only on a thin ring around the edge.
 7. **Size.** RealESRGAN (comfy) or a clean resize to the exact platform size.
-8. **Check.** Label error and placement IoU, plus the main image rules for marketplace main images. Anything off is in `report.md`.
+8. **Check.** Label error, placement IoU and ghost outline, plus the main image rules for marketplace main images. Anything off is in `report.md`.
 9. **Sheet.** `out/<product>/sheet.jpg`.
 
 Platforms share a scene when the theme, the shape and the product size match, so `instagram_square` and `youtube_community` cost one scene. Scenes are kept in `out/_work`: running again with the same photo, theme and size makes no new scene (a new photo, note or theme does).
@@ -76,6 +76,7 @@ out/
 |---|---|---|
 | label error | 3 or less (0-255 scale) | the product pixels are not your photo's pixels: something drew over the label |
 | placement IoU | 0.85 or more | the AI moved the product or drew something in front of it, or added a second copy |
+| ghost | 0.5 % or less | a second rim, handle or copy peeks out from behind your real product |
 | white edges | all edge pixels pure white | marketplace main image has a coloured background |
 | whole product | not touching the frame | the product is cut off |
 | centred | within 3 % | the product is off centre |
