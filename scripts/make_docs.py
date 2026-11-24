@@ -88,15 +88,19 @@ def before_after():
 
 # ---------- label zoom: what the AI drew vs the real pixels pasted back ----------
 def label_box(im):
+    """the cream label on the orange bottle: inside the orange product, rows that are mostly cream"""
     a = np.asarray(im.convert("RGB")).astype(int)
-    h, w, _ = a.shape
-    m = (a.min(2) > 175) & (a[..., 0] - a[..., 2] < 70)
-    m[:, : int(w * 0.25)] = False
-    m[:, int(w * 0.75):] = False
-    m[: int(h * 0.3)] = False
-    rows = np.where(m.sum(1) > w * 0.08)[0]
-    cols = np.where(m.sum(0) > h * 0.03)[0]
-    return (cols.min(), rows.min(), cols.max(), rows.max())
+    orange = (a[..., 0] > 100) & (a[..., 0] - a[..., 2] > 100) & (a[..., 1] < 140)
+    cols = np.where(orange.sum(0) > 20)[0]
+    rows = np.where(orange.sum(1) > 10)[0]
+    x0, x1, y0, y1 = cols.min(), cols.max(), rows.min(), rows.max()
+    sub = a[y0:y1, x0:x1]
+    cream = (sub.min(2) > 95) & (sub[..., 0] - sub[..., 2] < 70)
+    lr = np.where(cream.mean(1) > 0.45)[0]
+    runs = np.split(lr, np.where(np.diff(lr) > 3)[0] + 1)
+    lr = max(runs, key=lambda r: (len(r) > 20, r.max()))  # the lowest solid run is the label (the glass neck is above it)
+    lc = np.where(cream[lr.min():lr.max()].mean(0) > 0.5)[0]
+    return (x0 + lc.min(), y0 + lr.min(), x0 + lc.max(), y0 + lr.max())
 
 
 def label_zoom():
@@ -109,18 +113,20 @@ def label_zoom():
     fin = Image.open(final).convert("RGB")
     raw = Image.open(scenes[0]).convert("RGB").resize(fin.size, Image.LANCZOS)
     x0, y0, x1, y1 = label_box(fin)
-    p = 18
+    p = 6
     box = (x0 - p, y0 - p, x1 + p, y1 + p)
     A, B = raw.crop(box), fin.crop(box)
     k = 520 / A.height
+    if A.width * k > 560:
+        k = 560 / A.width
     A, B = A.resize((round(A.width * k), 520), Image.LANCZOS), B.resize((round(B.width * k), 520), Image.LANCZOS)
     W = A.width + B.width + 140
-    c = Image.new("RGB", (W, 520 + 130), BG)
+    c = Image.new("RGB", (W, A.height + 130), BG)
     d = ImageDraw.Draw(c)
     c.paste(rounded(A), (50, 40), rounded(A))
     c.paste(rounded(B), (90 + A.width, 40), rounded(B))
-    d.text((50, 580), "the AI redrew the label", font=SANSR(24), fill=DIM)
-    d.text((90 + A.width, 580), "your real pixels, pasted back", font=SANSR(24), fill=GOLDHI)
+    d.text((50, A.height + 60), "the AI redrew the label", font=SANSR(24), fill=DIM)
+    d.text((90 + A.width, A.height + 60), "your real pixels, pasted back", font=SANSR(24), fill=GOLDHI)
     grain(c, 2).save(os.path.join(OUT, "label_zoom.jpg"), quality=92)
 
 
@@ -164,9 +170,9 @@ def ease(t):
 def hero():
     W, H, FPS, SEC = 1280, 720, 25, 8
     prods = ["orange-juice", "sage-mug", "cedar-candle"]
-    phones = [rounded(fit_h(Image.open(photo(p)).convert("RGB"), 230), 12) for p in prods]
+    phones = [rounded(fit_h(Image.open(photo(p)).convert("RGB"), 168), 12) for p in prods]
     cut = Image.open(glob.glob(os.path.join(SHOW, "orange-juice", "out", "_work", "orange-juice", "cutout.png"))[0]).convert("RGBA")
-    cut = fit_h(cut, 230)
+    cut = fit_h(cut, 168)
     tiles = []
     for prod, plat, theme in [("orange-juice", "coupang_main", "white"), ("orange-juice", "instagram_feed", "silk"), ("orange-juice", "tiktok", "splash"),
                               ("orange-juice", "youtube_thumb", "splash"), ("sage-mug", "instagram_feed", "window"), ("cedar-candle", "instagram_feed", "marble")]:
@@ -195,39 +201,40 @@ def hero():
         for xx in range(0, cut.width, 14):
             if (xx // 14 + yy // 14) % 2:
                 cd.rectangle([xx, yy, xx + 13, yy + 13], fill=(54, 50, 46))
+    # the first phone photo turns into its cutout on a checkerboard (same card size, product centred)
+    ph0 = phones[0]
+    card0 = check.resize(ph0.size)
+    cc = cut.copy()
+    cc.thumbnail((int(ph0.width * 0.92), int(ph0.height * 0.92)), Image.LANCZOS)
+    card0.paste(cc, ((ph0.width - cc.width) // 2, (ph0.height - cc.height) // 2), cc)
     steps = ["cutout", "scene", "paste back", "check"]
     for fi in range(FPS * SEC):
         t = fi / FPS
         c = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(c)
         d.text((56, 40), "input/", font=MONO(20), fill=DIM)
+        d.text((W - 300, 40), "CONNECT AI LAB", font=SANSR(15), fill=GOLD)
         d.text((500, 40), "out/<product>/<platform>/", font=MONO(20), fill=DIM)
         # phone photos fan in
         for i, ph in enumerate(phones):
             e = ease((t - i * 0.18) / 0.6)
             if e <= 0:
                 continue
-            x = int(56 + i * 34 - (1 - e) * 120)
-            yy = 90 + i * 150
+            x = int(56 - (1 - e) * 120)
+            yy = 88 + i * 186
             im = ph
             if i == 0 and t > 1.0:
                 k = ease((t - 1.0) / 0.8)
-                bgk = Image.composite(Image.new("RGB", ph.size, (0, 0, 0)), Image.new("RGB", ph.size, (0, 0, 0)), Image.new("L", ph.size, 0))
-                ck = check.resize(ph.size)
-                cc = cut.resize(ph.size) if abs(cut.width - ph.width) > 3 else cut
-                base = Image.blend(ph.convert("RGB"), ck, k)
-                base.paste(cc, (0, 0), cc if k > 0.05 else None) if k > 0.05 else None
-                im = rounded(base, 12)
-                del bgk
+                im = rounded(Image.blend(ph.convert("RGB"), card0, k), 12)
             alpha = im.getchannel("A").point(lambda v, e=e: int(v * e))
             c.paste(im, (x, yy), alpha)
         # step line
         if t > 1.6:
             e = ease((t - 1.6) / 0.7)
-            d.line([(300, 360), (300 + int(170 * e), 360)], fill=GOLD, width=2)
+            d.line([(220, 360), (220 + int(250 * e), 360)], fill=GOLD, width=2)
             for j, s in enumerate(steps):
                 if t > 1.7 + j * 0.18:
-                    d.text((316, 270 + j * 30 + (0 if j < 2 else 70)), s, font=SANSR(18), fill=GOLDHI if j % 2 == 0 else INK)
+                    d.text((236, 250 + j * 34 + (0 if j < 2 else 92)), s, font=SANSR(19), fill=GOLDHI if j % 2 == 0 else INK)
         # tiles pop in
         for j, (prod, plat, im, x, yy) in enumerate(place):
             e = ease((t - 2.4 - j * 0.32) / 0.5)
