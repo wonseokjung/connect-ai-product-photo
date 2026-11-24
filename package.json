@@ -5,10 +5,45 @@
   "type": "module",
   "license": "MIT",
   "author": "CONNECT AI LAB",
-  "bin": {"connect-ai-product-photo": "bin/cli.mjs"},
-  "scripts": {"demo": "node bin/cli.mjs demo", "test": "node tests/run.mjs"},
-  "engines": {"node": ">=18"},
-  "dependencies": {"onnxruntime-node": "1.31.1", "sharp": "0.35.5"},
-  "files": ["bin/", "lib/", "skill/", "examples/", "tests/", "platforms.json", "themes.json", "docs/guide.md", "docs/guide.ko.md", "NOTICE.md", "README.md", "README.ko.md", "LICENSE"],
-  "keywords": ["product-photo", "ecommerce", "background-removal", "birefnet", "comfyui", "flux", "coupang", "smartstore", "instagram", "agent-skill"]
+  "bin": {
+    "connect-ai-product-photo": "bin/cli.mjs"
+  },
+  "scripts": {
+    "demo": "node bin/cli.mjs demo",
+    "test": "node tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1",
+    "sharp": "0.35.5"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "skill/",
+    "examples/",
+    "tests/",
+    "platforms.json",
+    "themes.json",
+    "docs/guide.md",
+    "docs/guide.ko.md",
+    "NOTICE.md",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "product-photo",
+    "ecommerce",
+    "background-removal",
+    "birefnet",
+    "comfyui",
+    "flux",
+    "coupang",
+    "smartstore",
+    "instagram",
+    "agent-skill"
+  ]
 }

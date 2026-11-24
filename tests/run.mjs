@@ -109,6 +109,16 @@ async function photoFile(dir, name, opts) {
   assert.ok(found.find((p) => p.skip && /HEIC/.test(p.skip)));
   assert.equal(found.filter((p) => !p.skip).length, 2);
   ok('product names from file names (Korean kept), folders = several angles with front first, .txt note, HEIC explained');
+  const dup = path.join(tmp, 'dup');
+  fs.mkdirSync(dup);
+  for (const f of ['mug.jpg', 'mug.png', 'mug-2.jpg']) await photoFile(dup, f);
+  const slugs = P.findProducts(dup).map((p) => p.slug);
+  assert.equal(new Set(slugs).size, 3, slugs.join());
+  const heic = path.join(tmp, 'heic');
+  fs.mkdirSync(heic);
+  fs.writeFileSync(path.join(heic, 'a.heic'), 'x');
+  await assert.rejects(P.run({input: heic, out: path.join(tmp, 'heic-out'), cutout: 'none', log: quiet}), /HEIC/);
+  ok('same names never overwrite each other (mug, mug-2, mug-3); a folder of only HEIC files says what to do');
   for (const [w, h] of [[1080, 1350], [1080, 1920], [1280, 720], [1000, 1000], [860, 1075]]) {
     const [a, b] = P.workSize(w, h);
     assert.ok(a % 16 === 0 && b % 16 === 0 && Math.abs(a * b / 1048576 - 1) < 0.08 && Math.abs(a / b - w / h) < 0.03, `${w}x${h}`);
@@ -153,6 +163,22 @@ async function photoFile(dir, name, opts) {
   const edge = C.mainImageCheck(I.over(I.blank(1000, 1000, [255, 255, 255, 255]), edgeLayer), edgeLayer);
   assert.equal(edge.whole_product, false);
   assert.equal(edge.centred, false);
+  const {keepMain, touchesEdge} = await import(path.join(KIT, 'lib/cutout.mjs'));
+  const speck = new Uint8Array(200 * 200);
+  for (let y = 40; y < 160; y++) speck.fill(255, y * 200 + 50, y * 200 + 150);
+  for (let y = 5; y < 12; y++) speck.fill(255, y * 200 + 180, y * 200 + 188);
+  const kept = keepMain(speck, 200, 200);
+  assert.equal(kept[8 * 200 + 184], 0, 'speck dropped');
+  assert.equal(kept[100 * 200 + 100], 255, 'product kept');
+  const noisy = Uint8Array.from({length: 512 * 512}, (_, i) => ((i + Math.floor(i / 512)) % 2 ? 255 : 0));
+  keepMain(noisy, 512, 512);
+  assert.equal(touchesEdge(speck, 200, 200), false);
+  const cutoff = new Uint8Array(200 * 200);
+  for (let y = 0; y < 150; y++) cutoff.fill(255, y * 200 + 50, y * 200 + 150);
+  assert.equal(touchesEdge(cutoff, 200, 200), true);
+  assert.equal(P.statusOf({label_error: 0, edge: true}), 'check');
+  assert.equal(P.statusOf({label_error: null}), 'check');
+  ok('cutout cleanup drops far specks (also on a very noisy mask); a product running off the photo is marked check');
   ok('white studio: pure white edges, product whole and centred, label error 0; grey background and a cut-off product are caught');
 }
 

@@ -1,0 +1,78 @@
+<p align="center"><img src="docs/brand/banner.jpg" width="100%" alt="connect-ai-product-photo, AI 멘토 제이, CONNECT AI LAB"></p>
+
+<p align="center">
+  <b>CONNECT AI LAB</b> · 모두를 위한 AI 교육 · AI education for everyone<br>
+  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
+</p>
+
+# connect-ai-product-photo
+
+**나의 AI 상품사진 직원이에요. 휴대폰으로 찍은 상품 사진을 폴더에 넣고 플랫폼만 고르시면, 플랫폼마다 바로 올릴 수 있는 사진이 폴더로 나와요. 라벨은 내 사진 그대로라서 글자가 안 뭉개져요.**
+
+[![휴대폰 사진을 넣으면 플랫폼별 폴더로 나와요](docs/hero.webp)](docs/index.html)
+
+## 시작
+
+```bash
+npx connect-ai-product-photo demo
+```
+
+예제 휴대폰 사진 세 장이 20초 정도면 플랫폼용 사진 30장이 돼요. AI도 계정도 필요 없어요. 처음 한 번만 누끼 모델(224 MB)을 받아요.
+
+에이전트(Claude Code, Codex, Antigravity, Cursor)에서 쓰시려면 이렇게 하시면 돼요.
+
+```bash
+npx connect-ai-product-photo install-skill
+```
+
+그다음에 "input 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘" 이렇게 한번 말해 보세요.
+
+## 이렇게 나와요
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/showcase/tree.png" width="100%" alt="상품마다, 플랫폼마다 폴더 하나"><br><b>상품마다, 플랫폼마다 폴더 하나</b><br><sub>파일 이름에 플랫폼 이름이 들어가요.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/before_after.jpg" width="100%" alt="휴대폰 사진, 그리고 장면"><br><b>휴대폰 사진, 그리고 장면</b><br><sub>내 ComfyUI로, 0원에 무제한이에요.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/showcase/label_zoom.jpg" width="100%" alt="AI가 그린 라벨과 원래 라벨"><br><b>라벨은 내 것 그대로</b><br><sub>왼쪽은 AI가 다시 그린 거고, 오른쪽은 진짜 픽셀을 다시 덮고 검사까지 한 거예요.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/sheet.jpg" width="100%" alt="한눈시트"><br><b>상품마다 한눈시트</b><br><sub>초록은 검사 통과, 금색이나 빨간색은 한 번 더 보시면 돼요.</sub></td>
+</tr>
+</table>
+
+## 엔진 네 가지
+
+| 엔진 | 그림은 누가 | 비용 | 장당 시간 (직접 잰 값) |
+|---|---|---|---|
+| `white` (기본) | AI 없이, 흰 배경에 자연스러운 그림자 | 0원 | <!--t-white-->0.2초, 누끼는 사진 한 장에 3초 정도<!--/t--> |
+| `agent` | 쓰시는 코딩 에이전트 안의 이미지 도구 (Antigravity, Codex 같은) | 쓰시는 구독 안에서 | 에이전트마다 달라요 |
+| `comfy` | 내 컴퓨터의 ComfyUI + FLUX Klein 모델 | 0원, 무제한 | <!--t-comfy-->docs/guide.ko.md 참고<!--/t--> |
+| `gemini` | 내 API 키로 구글 이미지 모델 | 장당 유료 (약 0.03~0.07달러) | 구글마다 달라요 |
+
+```bash
+npx connect-ai-product-photo run my-shop --for coupang,instagram
+npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
+```
+
+## 플랫폼
+
+`coupang_main`(흰 배경만), `coupang_extra`, `smartstore_main`, `smartstore_detail`, `instagram_feed`, `instagram_square`, `instagram_story`, `youtube_thumb`, `youtube_community`, `tiktok`. 전부 [platforms.json](platforms.json)에 있어요. 크기를 바꾸시거나 내 쇼핑몰을 추가하시면 돼요. "check official" 표시가 있는 크기는 공식 페이지에서 확인한 숫자가 아니라서, 판매 전에 한 번 꼭 확인하셔야 돼요.
+
+## 올리기
+
+`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어봐요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 이 도구는 폴더까지만 준비해 드려요.
+
+---
+
+명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요.
+
+MIT예요. 누끼 모델 BiRefNet도 MIT고, 처음 쓸 때 받아요(패키지에 안 들어 있어요). FLUX 모델은 라이선스가 따로 있고, Gemini로 만든 사진에는 구글 SynthID 워터마크가 들어가요. 자세한 건 [NOTICE.md](NOTICE.md)에 있어요.
+
+이런 도구를 내 AI 에이전트로 직접 만드는 법은 [비주얼 바이브코딩](https://www.aicitybuilders.com/vibecoding)에서 알려 드려요.
+
+<table><tr>
+<td width="140" valign="top"><img src="docs/brand/jay.jpg" width="128" alt="AI 멘토 제이"></td>
+<td valign="top"><b>만든 사람: AI 멘토 제이</b> · CONNECT AI LAB<br>
+이런 AI 직원을 하나씩 공개로 만들고 있고, 만드는 법은 유튜브랑 강의에서 보여 드려요.<br>
+<a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">비주얼 바이브코딩</a> · <a href="https://github.com/wonseokjung">다른 오픈소스</a></td>
+</tr></table>

@@ -30,8 +30,8 @@ function hello() {
 
 function openFile(f) {
   if (flag('no-open') || process.env.CI || !process.stdout.isTTY) return;
-  const [c, a] = process.platform === 'darwin' ? ['open', [f]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', f]] : ['xdg-open', [f]];
-  try { spawn(c, a, {stdio: 'ignore', detached: true}).unref(); } catch {}
+  const [c, a] = process.platform === 'darwin' ? ['open', [f]] : process.platform === 'win32' ? ['explorer.exe', [f]] : ['xdg-open', [f]];
+  try { const p = spawn(c, a, {stdio: 'ignore', detached: true}); p.on('error', () => {}); p.unref(); } catch {}
 }
 
 async function runJob(input, out, extra = {}) {

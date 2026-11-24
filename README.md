@@ -1,0 +1,78 @@
+<p align="center"><img src="docs/brand/banner.jpg" width="100%" alt="connect-ai-product-photo by AI Mentor Jay, CONNECT AI LAB"></p>
+
+<p align="center">
+  <b>CONNECT AI LAB</b> · AI education for everyone · 모두를 위한 AI 교육<br>
+  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">Course: Visual Vibe Coding</a> · <a href="README.ko.md">한국어</a>
+</p>
+
+# connect-ai-product-photo
+
+**Your AI product photo employee. Drop in phone photos of your products, pick your platforms, and get a folder of ready images for each one. The label stays sharp, because it is your real photo.**
+
+[![Phone photos in, platform folders out](docs/hero.webp)](docs/index.html)
+
+## Start
+
+```bash
+npx connect-ai-product-photo demo
+```
+
+Three example phone photos become 30 platform images in about 20 seconds. No AI and no account needed. The first run downloads the cutout model once (224 MB).
+
+With your agent (Claude Code, Codex, Antigravity, Cursor):
+
+```bash
+npx connect-ai-product-photo install-skill
+```
+
+Then say "make product photos for coupang and instagram from my input folder".
+
+## What you get
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/showcase/tree.png" width="100%" alt="One folder per product, one per platform"><br><b>One folder per product, one per platform</b><br><sub>Each file is named after its platform.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/before_after.jpg" width="100%" alt="Phone photo, then the scene"><br><b>Phone photo, then the scene</b><br><sub>Your ComfyUI, 0 won, no limit.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/showcase/label_zoom.jpg" width="100%" alt="AI alone vs. pasted back"><br><b>The label stays yours</b><br><sub>Left: the AI redrew it. Right: your real pixels, pasted back and checked.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/sheet.jpg" width="100%" alt="Contact sheet"><br><b>A sheet per product</b><br><sub>Green passed the checks. Gold or red means look again.</sub></td>
+</tr>
+</table>
+
+## Four engines
+
+| Engine | What makes the picture | Cost | Time per image (measured) |
+|---|---|---|---|
+| `white` (default) | No AI. Your product on pure white with a soft shadow | 0 won | <!--t-white-->0.2 s, plus about 3 s per photo for the cutout<!--/t--> |
+| `agent` | The image tool inside your coding agent (Antigravity, Codex and others) | your subscription | depends on your agent |
+| `comfy` | Your own ComfyUI with a FLUX Klein model | 0 won, no limit | <!--t-comfy-->see docs/guide.md<!--/t--> |
+| `gemini` | Google's image model with your own API key | paid per image (about US$0.03 to 0.07) | depends on Google |
+
+```bash
+npx connect-ai-product-photo run my-shop --for coupang,instagram
+npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
+```
+
+## Platforms
+
+`coupang_main` (white only), `coupang_extra`, `smartstore_main`, `smartstore_detail`, `instagram_feed`, `instagram_square`, `instagram_story`, `youtube_thumb`, `youtube_community`, `tiktok`. They live in [platforms.json](platforms.json). Change a size or add your own shop there. Sizes marked "check official" did not come from an official page, so check them before you sell.
+
+## Posting
+
+`out/upload.json` lists every image with a caption draft and the status "needs human OK". Hand it to [connect-ai-marketer](https://github.com/wonseokjung), our marketing agent in Ego Lite. It posts to Instagram, YouTube and TikTok, and asks you before every post. Coupang and SmartStore you upload yourself; this tool only gets the folder ready.
+
+---
+
+Every command and option is in [docs/guide.md](docs/guide.md).
+
+This project is MIT. The cutout model BiRefNet is MIT; it is downloaded on first use, never bundled. FLUX models have their own licences, and Gemini images carry Google's SynthID watermark. The details are in [NOTICE.md](NOTICE.md).
+
+If you want to build tools like this with your own AI agent, I show you how in [Visual Vibe Coding](https://www.aicitybuilders.com/vibecoding).
+
+<table><tr>
+<td width="140" valign="top"><img src="docs/brand/jay.jpg" width="128" alt="AI Mentor Jay"></td>
+<td valign="top"><b>Made by AI Mentor Jay</b> · CONNECT AI LAB<br>
+I build AI employees like this one in the open, one by one, and show how on YouTube and in my course.<br>
+<a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">Visual Vibe Coding</a> · <a href="https://github.com/wonseokjung">More open source</a></td>
+</tr></table>
