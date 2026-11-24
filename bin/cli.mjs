@@ -61,7 +61,7 @@ async function runJob(input, out, extra = {}) {
     log(gold(`  ${s.pending.length} scene(s) are waiting for your agent.`) + ` List: ${s.jobsFile}`);
     log('  Your agent makes each scene.png with its own image tool, then you run this same command again.');
   }
-  log(dimmed('  다 됐어요. 폴더를 열어서 한번 보세요. 올리는 건 사람이 확인한 다음에만 해요.'));
+  log(dimmed('  다 됐어요. 폴더를 열어서 한번 보세요. 올리는 건 직접 확인하신 다음에만 해요.'));
   return {s, sheets, gal};
 }
 
@@ -155,7 +155,7 @@ async function main() {
       hello();
       const {installSkill} = await import('../lib/install.mjs');
       const list = installSkill({agent: opt('agent', 'all'), dir: opt('dir'), project: flag('project'), dryRun: flag('dry-run')});
-      if (list.some((t) => t.done)) log(`\n  Open a new chat in your agent and say: "${gold('make product photos for coupang and instagram from my input folder')}"` + dimmed('\n  한국어로는 이렇게요: "input 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘"'));
+      if (list.some((t) => t.done)) log(`\n  Open a new chat in your agent and say: "${gold('make product photos for coupang and instagram from my input folder')}"` + dimmed('\n  한국어로는 이렇게 말해 보세요: "input 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘"'));
       return;
     }
     case 'remove-skill': {

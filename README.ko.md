@@ -7,7 +7,7 @@
 
 # connect-ai-product-photo
 
-**나의 AI 상품사진 직원이에요. 휴대폰으로 찍은 상품 사진을 폴더에 넣고 플랫폼만 고르시면, 플랫폼마다 바로 올릴 수 있는 사진이 폴더로 나와요. 라벨은 내 사진 그대로라서 글자가 안 뭉개져요.**
+**AI 상품사진 직원이에요. 휴대폰으로 찍은 상품 사진을 폴더에 넣고 플랫폼만 고르시면, 플랫폼마다 바로 올릴 수 있는 사진이 폴더로 나오는 거예요. 라벨은 내 사진을 그대로 쓰거든요. 그래서 글자가 안 뭉개져요.**
 
 [![휴대폰 사진을 넣으면 플랫폼별 폴더로 나와요](docs/hero.webp)](docs/index.html)
 
@@ -17,7 +17,7 @@
 npx connect-ai-product-photo demo
 ```
 
-예제 휴대폰 사진 세 장이 20초 정도면 플랫폼용 사진 30장이 돼요. AI도 계정도 필요 없어요. 처음 한 번만 누끼 모델(224 MB)을 받아요.
+예제 휴대폰 사진 세 장으로 돌려 보시면, 20초 정도면 플랫폼용 사진 30장이 나와요. AI도 계정도 필요 없거든요. 처음 쓰실 때 한 번만 누끼 모델(224 MB)을 받아요.
 
 에이전트(Claude Code, Codex, Antigravity, Cursor)에서 쓰시려면 이렇게 하시면 돼요.
 
@@ -45,9 +45,9 @@ npx connect-ai-product-photo install-skill
 | 엔진 | 그림은 누가 | 비용 | 장당 시간 (직접 잰 값) |
 |---|---|---|---|
 | `white` (기본) | AI 없이, 흰 배경에 자연스러운 그림자 | 0원 | <!--t-white-->0.2초, 누끼는 사진 한 장에 3초 정도<!--/t--> |
-| `agent` | 쓰시는 코딩 에이전트 안의 이미지 도구 (Antigravity, Codex 같은) | 쓰시는 구독 안에서 | 에이전트마다 달라요 |
+| `agent` | 쓰시는 코딩 에이전트 안에 있는 이미지 도구 (Antigravity, Codex 같은 거요) | 쓰시는 구독 안에서 | 에이전트마다 달라요 |
 | `comfy` | 내 컴퓨터의 ComfyUI + FLUX Klein 모델 | 0원, 무제한 | <!--t-comfy-->docs/guide.ko.md 참고<!--/t--> |
-| `gemini` | 내 API 키로 구글 이미지 모델 | 장당 유료 (약 0.03~0.07달러) | 구글마다 달라요 |
+| `gemini` | 내 API 키로 쓰는 구글 이미지 모델 | 장당 유료 (약 0.03~0.07달러) | 구글 쪽 속도에 따라 달라요 |
 
 ```bash
 npx connect-ai-product-photo run my-shop --for coupang,instagram
@@ -56,23 +56,23 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 
 ## 플랫폼
 
-`coupang_main`(흰 배경만), `coupang_extra`, `smartstore_main`, `smartstore_detail`, `instagram_feed`, `instagram_square`, `instagram_story`, `youtube_thumb`, `youtube_community`, `tiktok`. 전부 [platforms.json](platforms.json)에 있어요. 크기를 바꾸시거나 내 쇼핑몰을 추가하시면 돼요. "check official" 표시가 있는 크기는 공식 페이지에서 확인한 숫자가 아니라서, 판매 전에 한 번 꼭 확인하셔야 돼요.
+`coupang_main`(흰 배경만), `coupang_extra`, `smartstore_main`, `smartstore_detail`, `instagram_feed`, `instagram_square`, `instagram_story`, `youtube_thumb`, `youtube_community`, `tiktok`. 전부 [platforms.json](platforms.json)에 있어요. 크기를 바꾸시거나 내 쇼핑몰을 추가하시면 돼요. "check official" 표시가 있는 크기는 공식 페이지에서 확인한 숫자가 아니거든요. 판매하시기 전에 한 번 꼭 보셔야 돼요.
 
 ## 올리기
 
-`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어봐요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 이 도구는 폴더까지만 준비해 드려요.
+`out/upload.json`에 사진마다 캡션 초안이랑 "needs human OK" 상태가 같이 들어가요. 이걸 저희 마케팅 AI 직원 [connect-ai-marketer](https://github.com/wonseokjung)한테 넘기시면 돼요. 이 친구가 Ego Lite에서 인스타그램, 유튜브, 틱톡에 올리는데, 올리기 전에 매번 물어봐요. 쿠팡이랑 스마트스토어는 직접 올리셔야 돼요. 여기서는 바로 올리실 수 있게 폴더까지만 준비해 드리는 거예요.
 
 ---
 
 명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요.
 
-MIT예요. 누끼 모델 BiRefNet도 MIT고, 처음 쓸 때 받아요(패키지에 안 들어 있어요). FLUX 모델은 라이선스가 따로 있고, Gemini로 만든 사진에는 구글 SynthID 워터마크가 들어가요. 자세한 건 [NOTICE.md](NOTICE.md)에 있어요.
+라이선스는 MIT예요. 누끼 모델 BiRefNet도 MIT인데, 패키지에 들어 있지 않고 처음 쓰실 때 받는 거예요. FLUX 모델은 라이선스가 따로 있고, Gemini로 만든 사진에는 구글 SynthID 워터마크가 들어가요. 자세한 건 [NOTICE.md](NOTICE.md)에 있어요.
 
 이런 도구를 내 AI 에이전트로 직접 만드는 법은 [비주얼 바이브코딩](https://www.aicitybuilders.com/vibecoding)에서 알려 드려요.
 
 <table><tr>
 <td width="140" valign="top"><img src="docs/brand/jay.jpg" width="128" alt="AI 멘토 제이"></td>
 <td valign="top"><b>만든 사람: AI 멘토 제이</b> · CONNECT AI LAB<br>
-이런 AI 직원을 하나씩 공개로 만들고 있고, 만드는 법은 유튜브랑 강의에서 보여 드려요.<br>
+제가 이런 AI 직원을 하나씩 만들어서 다 공개하고 있거든요. 만드는 법은 유튜브랑 강의에서 보여 드려요.<br>
 <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">비주얼 바이브코딩</a> · <a href="https://github.com/wonseokjung">다른 오픈소스</a></td>
 </tr></table>
