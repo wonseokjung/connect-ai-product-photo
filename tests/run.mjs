@@ -220,6 +220,18 @@ async function photoFile(dir, name, opts) {
   assert.ok(fs.readFileSync(O.gallery(s), 'utf8').includes('sage-mug/instagram_feed/'));
   ok('a run makes out/<product>/<platform>/<product>_<platform>_<theme>.jpg at the right sizes, sheet, report, gallery');
   ok('upload.json: every item "needs human OK", marketplaces are by hand with no caption, social items have a caption draft for connect-ai-marketer');
+
+  // a second run into the same folder (say, TikTok later) keeps the first run's images in the hand-off
+  const s2 = await P.run({input: path.join(dir, 'input'), out: path.join(dir, 'out'), engine: 'white', cutout: 'none', for: 'tiktok', log: quiet});
+  assert.equal(s2.made.length, 2);
+  assert.equal(s2.results.length, 12);
+  assert.equal(s2.results.filter((r) => r.earlier).length, 10);
+  const up2 = JSON.parse(fs.readFileSync(O.uploadList(s2), 'utf8'));
+  assert.ok(up2.items.some((i) => i.platform === 'coupang_main') && up2.items.some((i) => i.platform === 'tiktok'));
+  fs.rmSync(path.join(dir, 'out', 'sage-mug', 'coupang_main'), {recursive: true});
+  const s3 = await P.run({input: path.join(dir, 'input'), out: path.join(dir, 'out'), engine: 'white', cutout: 'none', for: 'tiktok', log: quiet});
+  assert.ok(!s3.results.some((r) => r.product === 'sage-mug' && r.platform === 'coupang_main'), 'a deleted image leaves the list');
+  ok('a second run into the same folder keeps earlier images in the sheet, report and upload.json; deleted files drop out');
 }
 
 // ---------- agent engine: two passes ----------

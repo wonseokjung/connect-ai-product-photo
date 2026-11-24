@@ -15,10 +15,10 @@ Talk to the user in their language.
 - Never invent claims for captions (no "best", no numbers, no results). Leave the `[One line about it, in your own words]` slot for the user.
 - Nothing is posted. `upload.json` marks every item "needs human OK". Marketplace items (Coupang, SmartStore) are uploaded by the user by hand.
 - The gemini engine costs money per image on the user's own key. Do not use it unless the user asks for it by name and agrees to pay; then add `--paid-ok`. Never print, log or write a key.
-- Sizes marked "check official" in `platforms` are not from an official page. Say so when you hand over the folders.
+- Sizes come from `platforms.json` and none of them is checked against an official page yet (`check official`). Say that in one line when you hand over. Never call a size official, and never add links of your own: use only the links written in `report.md`.
 
 ## Steps
-1. Make a project folder: `node <kit>/bin/cli.mjs init <folder>`. Put the photos in `<folder>/input/`: one photo per product, named after the product (`orange-juice.jpg`), or one folder per product with several angles (`orange-juice/front.jpg`, `orange-juice/side.jpg`). A line in `orange-juice.txt` (or `note.txt` in the folder) describes the product in English for the AI scenes, for example `a glass carafe of orange juice with a cream paper label`.
+1. Make a project folder: `node <kit>/bin/cli.mjs init <folder>`. Copy (never move) the photos into `<folder>/input/`. A camera file name like `IMG_2041.jpg` becomes an ugly product name: look at the photo and name the copy after the product (`cedar-candle.jpg`). Photos go in one photo per product, named after the product (`orange-juice.jpg`), or one folder per product with several angles (`orange-juice/front.jpg`, `orange-juice/side.jpg`). A line in `orange-juice.txt` (or `note.txt` in the folder) describes the product in English for the AI scenes, for example `a glass carafe of orange juice with a cream paper label`.
 2. Ask which platforms (default all). `node <kit>/bin/cli.mjs platforms` lists them.
 3. Pick the engine:
    - `white` (default): pure white with a soft shadow. No AI, no cost. The safe choice for marketplace main images (still check the marketplace's current rules).
@@ -27,11 +27,12 @@ Talk to the user in their language.
    - `gemini`: only on request, paid.
 4. Run: `node <kit>/bin/cli.mjs run <folder> --for coupang,instagram --engine white` (add `--themes stone,silk` for scene engines; `themes` lists them).
 5. Open `<folder>/out/<product>/sheet.jpg` and look at it. Read `<folder>/out/report.md`. Any FAIL or CHECK line: tell the user which image and why. Fix by re-running that product (a better photo, `--model full`, another theme), not by editing the image.
-6. Tell the user where the folders are, show the sheet, and say: nothing was posted; `upload.json` is ready for their posting agent, which asks before each post.
+6. Tell the user where the folders are, show the sheet (`out/<product>/sheet.jpg`) and the page with every image (`out/index.html`), and say: nothing was posted; `upload.json` is ready for their posting agent, which asks before each post.
+7. If you made white images for Instagram, YouTube or TikTok and you have your own image tool, offer the scene version in one line (for example a silk or stone background). Running again into the same folder keeps the images already made; the sheet and `upload.json` list both.
 
 ## Engine agent (you make the scene with your own image tool)
 1. `node <kit>/bin/cli.mjs run <folder> --engine agent --for instagram --themes stone,silk`. It cuts out the product and writes, for each scene, a folder `out/_agent/<product>/<scene>/` with `canvas.png` (the real product on plain grey) and `prompt.txt`. The list is in `out/_agent/jobs.json`.
-2. For each job: give your image tool `canvas.png` as the input image and the text of `prompt.txt` as the instruction. Ask for the same size and shape (`size` in jobs.json). Save the result as `scene.png` in the same folder (the `save_as` path).
+2. For each job: give your image tool `canvas.png` as the input image and the text of `prompt.txt` as the instruction. Ask for the same size and shape (`size` in jobs.json). Save the result as `scene.png` in the same folder (the `save_as` path). Many image tools save somewhere else first (Codex: `$CODEX_HOME/generated_images/<thread>/<file>.png`): find the real file with `ls`, then copy it to `save_as`. The first run prints "waiting for your agent": that is expected, not an error.
    - Keep the product where it is, the same size. Do not crop, zoom or move the camera.
    - If your tool cannot take an input image, say so and stop; use `white` or `comfy` instead.
 3. Run the same command again. It takes every `scene.png`, pastes the real product back, checks the label and makes every platform size.
