@@ -1,0 +1,114 @@
+{
+  "_about": "One entry = one platform folder. Edit sizes, add your own (copy an entry, give it a new key). engines: which engines may make this image. themes: which scenes are allowed (\"white\" = plain white studio, \"*\" = every theme in themes.json). fill: how much of the frame the product takes (0-1). upload: \"agent\" = your posting agent may post it after a human OK, \"manual\" = you upload it yourself in the seller center. check: the official spec page to confirm before you sell.",
+  "coupang_main": {
+    "label": "Coupang main image",
+    "channel": "coupang",
+    "w": 1000, "h": 1000,
+    "engines": ["white"],
+    "themes": ["white"],
+    "fill": 0.84,
+    "shadow": "soft",
+    "rules": ["white_background", "centred", "whole_product", "no_text"],
+    "upload": "manual",
+    "note": "Rules from a reprint of Coupang's seller notice (effective 2026-07-07): pure white background, product centred and fully visible, no text, logo, watermark, collage or composite. The notice gives no pixel size; 1000x1000 is a common choice. Check official: helpseller.coupangcorp.com",
+    "verified": false
+  },
+  "coupang_extra": {
+    "label": "Coupang extra image",
+    "channel": "coupang",
+    "w": 1000, "h": 1000,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.66,
+    "upload": "manual",
+    "note": "Size not from an official page. Check official: helpseller.coupangcorp.com",
+    "verified": false
+  },
+  "smartstore_main": {
+    "label": "Naver SmartStore main image",
+    "channel": "smartstore",
+    "w": 1000, "h": 1000,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.72,
+    "upload": "manual",
+    "note": "1000x1000 is from third-party guides, not an official page. Check the SmartStore Center help before you sell.",
+    "verified": false
+  },
+  "smartstore_detail": {
+    "label": "Naver SmartStore detail page image",
+    "channel": "smartstore",
+    "w": 860, "h": 1075,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.66,
+    "upload": "manual",
+    "note": "860 px wide is from a third-party guide; the height is up to you. Check the SmartStore Center help.",
+    "verified": false
+  },
+  "instagram_feed": {
+    "label": "Instagram feed 4:5",
+    "channel": "instagram",
+    "w": 1080, "h": 1350,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.62,
+    "upload": "agent",
+    "caption": "{Product}\n\n[One line about it, in your own words]\n\n{tags}",
+    "verified": false
+  },
+  "instagram_square": {
+    "label": "Instagram square 1:1",
+    "channel": "instagram",
+    "w": 1080, "h": 1080,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.62,
+    "upload": "agent",
+    "caption": "{Product}\n\n[One line about it, in your own words]\n\n{tags}",
+    "verified": false
+  },
+  "instagram_story": {
+    "label": "Instagram story 9:16",
+    "channel": "instagram",
+    "w": 1080, "h": 1920,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.56,
+    "upload": "agent",
+    "note": "Keep the top 250 px and bottom 340 px free of anything important; the app draws its own buttons there.",
+    "verified": false
+  },
+  "youtube_thumb": {
+    "label": "YouTube thumbnail 16:9",
+    "channel": "youtube",
+    "w": 1280, "h": 720,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.7,
+    "upload": "agent",
+    "verified": false
+  },
+  "youtube_community": {
+    "label": "YouTube community post 1:1",
+    "channel": "youtube",
+    "w": 1080, "h": 1080,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.62,
+    "upload": "agent",
+    "caption": "{Product}\n\n[One line about it, in your own words]",
+    "verified": false
+  },
+  "tiktok": {
+    "label": "TikTok 9:16",
+    "channel": "tiktok",
+    "w": 1080, "h": 1920,
+    "engines": ["white", "agent", "comfy", "gemini"],
+    "themes": ["*"],
+    "fill": 0.56,
+    "upload": "agent",
+    "caption": "{Product} [one line in your own words] {tags}",
+    "verified": false
+  }
+}

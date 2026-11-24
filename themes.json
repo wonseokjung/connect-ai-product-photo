@@ -1,0 +1,15 @@
+{
+  "_about": "One entry = one scene. Write your own: a short name, where the product stands (scene) and how it is lit (light). The product itself is never redrawn; its real pixels go back on top.",
+  "silk": {"name": "Silk", "scene": "soft folds of champagne silk satin flowing under and behind the product, glossy highlights rolling along the folds", "light": "large soft window light, a gentle sheen on the fabric, delicate shadows"},
+  "cafe": {"name": "Cafe table", "scene": "a warm oak table in a quiet coffee bar, a ceramic cup far behind and out of focus, round lamp bokeh", "light": "warm lamp light mixed with soft daylight, cosy and inviting"},
+  "stone": {"name": "Stone", "scene": "a slab of pale travertine stone as a plinth, a plain warm off-white wall behind", "light": "soft directional daylight from the left, calm natural shadows, quiet editorial still life"},
+  "splash": {"name": "Water splash", "scene": "the product standing in shallow clear water, a crown of droplets frozen in mid-air around the base, a clean pale blue gradient behind", "light": "crisp backlight that makes the water sparkle, cool and fresh"},
+  "kitchen": {"name": "Kitchen", "scene": "a bright white marble kitchen counter with fine grey veins, a wooden board and fresh herbs softly blurred behind", "light": "clean morning light through a window, airy and fresh"},
+  "window": {"name": "Window light", "scene": "a plain linen-covered table by a window, soft leaf shadows falling across the wall behind", "light": "late-morning sun through sheer curtains, long soft shadows, warm and quiet"},
+  "marble": {"name": "Black marble", "scene": "a polished black marble surface with thin gold veins, a deep dark background", "light": "one soft key light from above and a thin warm rim light from behind outlining the shape, premium and moody"},
+  "wood": {"name": "Wood", "scene": "a rustic walnut board on a wooden table, a few dried leaves at the edge, a soft brown wall behind", "light": "warm afternoon light from the side, natural texture, homely mood"},
+  "botanical": {"name": "Botanical", "scene": "large green monstera and fern leaves around and behind the product, a few leaves in soft focus in front at the edges", "light": "dappled daylight through leaves, fresh green tones"},
+  "beach": {"name": "Beach", "scene": "fine pale sand with gentle ripples, a small shell nearby, a calm turquoise sea far behind in the blur", "light": "bright summer sun, crisp highlights, short clean shadows"},
+  "pastel": {"name": "Pastel set", "scene": "simple pastel blocks and a round podium in soft peach and powder blue, a seamless pastel backdrop", "light": "even soft studio light, playful and clean"},
+  "studio": {"name": "Grey studio", "scene": "a seamless warm grey studio sweep that darkens gently toward the edges, the product on a smooth matte plinth with a faint reflection", "light": "large softbox from the upper left, a thin rim light from behind, smooth falloff"}
+}

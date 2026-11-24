@@ -1,0 +1,14 @@
+{
+  "name": "connect-ai-product-photo",
+  "version": "0.1.0",
+  "description": "Your AI product photo employee. Drop phone photos of your products in a folder, pick your platforms, and get platform-ready images in folders, one per product and one per platform, with an upload list for your posting agent. The real label pixels are pasted back, so the label stays sharp.",
+  "type": "module",
+  "license": "MIT",
+  "author": "CONNECT AI LAB",
+  "bin": {"connect-ai-product-photo": "bin/cli.mjs"},
+  "scripts": {"demo": "node bin/cli.mjs demo", "test": "node tests/run.mjs"},
+  "engines": {"node": ">=18"},
+  "dependencies": {"onnxruntime-node": "1.31.1", "sharp": "0.35.5"},
+  "files": ["bin/", "lib/", "skill/", "examples/", "tests/", "platforms.json", "themes.json", "docs/guide.md", "docs/guide.ko.md", "NOTICE.md", "README.md", "README.ko.md", "LICENSE"],
+  "keywords": ["product-photo", "ecommerce", "background-removal", "birefnet", "comfyui", "flux", "coupang", "smartstore", "instagram", "agent-skill"]
+}
