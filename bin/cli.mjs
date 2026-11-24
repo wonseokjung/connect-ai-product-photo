@@ -6,6 +6,10 @@ import {spawn} from 'node:child_process';
 import {KIT, KIT_NAME, VERSION} from '../lib/name.mjs';
 import {banner, gold, dimmed} from '../lib/banner.mjs';
 
+// sharp loads a JSON file in a way Node 20 calls experimental; that note is not for our users
+process.removeAllListeners('warning');
+process.on('warning', (w) => { if (w.name !== 'ExperimentalWarning') console.error(w.message); });
+
 const argv = process.argv.slice(2);
 const VALUE_FLAGS = ['input', 'for', 'engine', 'themes', 'out', 'cutout', 'model', 'comfy-url', 'steps', 'agent', 'dir', 'config'];
 const flag = (n) => argv.includes('--' + n);
