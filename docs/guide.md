@@ -158,6 +158,6 @@ Where the sizes come from: Coupang's main image rules come from a reprint of Cou
 | `no product found` | the product is too small or blends into the background: crop closer, or try `--model full` |
 | a hole in a glass bottle | glass is hard to cut out: `--model full`, or a photo on a plain background |
 | FAIL label error | something drew over the product; send us the photo, it is a bug |
-| CHECK IoU | the scene moved the product, put something in front or drew a second copy. comfy already tried one more seed. Try another theme, or delete that `scene_*.png` in `out/_work/<product>` and run again with `--retries 2`, or have the agent make that scene again |
+| CHECK IoU | the scene moved the product, put something in front or drew a second copy. comfy already tried one more seed. Run the same command again: only the flagged scenes get new seeds, the good ones are reused. Or try another theme, or have the agent make that scene again |
 | ComfyUI is not answering | start ComfyUI, then `doctor --comfy-url http://127.0.0.1:<port>` |
 | HEIC skipped | export as JPG |
