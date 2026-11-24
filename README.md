@@ -38,6 +38,10 @@ Then say "make product photos for coupang and instagram from my input folder".
 <td width="50%" valign="top"><img src="docs/showcase/label_zoom.jpg" width="100%" alt="AI alone vs. pasted back"><br><b>The label stays yours</b><br><sub>Left: the AI redrew it. Right: your real pixels, pasted back and checked.</sub></td>
 <td width="50%" valign="top"><img src="docs/showcase/sheet.jpg" width="100%" alt="Contact sheet"><br><b>A sheet per product</b><br><sub>Green passed the checks. Gold or red means look again.</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/showcase/ghost_pair.jpg" width="100%" alt="A ghost copy caught, then fixed with another seed"><br><b>A second copy? Caught, then made again</b><br><sub>The ghost check flags it, and comfy tries another seed on its own.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/agent_codex.jpg" width="100%" alt="Scene made by Codex's image tool"><br><b>Or use your agent's image tool</b><br><sub>This scene came from Codex inside a ChatGPT subscription.</sub></td>
+</tr>
 </table>
 
 ## Four engines

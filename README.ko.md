@@ -38,6 +38,10 @@ npx connect-ai-product-photo install-skill
 <td width="50%" valign="top"><img src="docs/showcase/label_zoom.jpg" width="100%" alt="AI가 그린 라벨과 원래 라벨"><br><b>라벨은 내 것 그대로</b><br><sub>왼쪽은 AI가 다시 그린 거고, 오른쪽은 진짜 픽셀을 다시 덮고 검사까지 한 거예요.</sub></td>
 <td width="50%" valign="top"><img src="docs/showcase/sheet.jpg" width="100%" alt="한눈시트"><br><b>상품마다 한눈시트</b><br><sub>초록은 검사 통과, 금색이나 빨간색은 한 번 더 보시면 돼요.</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/showcase/ghost_pair.jpg" width="100%" alt="뒤에 하나 더 그려진 컵을 잡아내고 다시 만든 모습"><br><b>상품이 하나 더 그려지면 잡아내고 다시 만들어요</b><br><sub>겹침 검사에 걸리면 comfy가 알아서 다른 시드로 한 번 더 만들어요.</sub></td>
+<td width="50%" valign="top"><img src="docs/showcase/agent_codex.jpg" width="100%" alt="Codex 이미지 도구로 만든 장면"><br><b>평소 쓰시는 AI 에이전트의 이미지 도구로도 돼요</b><br><sub>이 장면은 ChatGPT 구독에 들어 있는 Codex로 만든 거예요.</sub></td>
+</tr>
 </table>
 
 ## 엔진 네 가지
@@ -88,6 +92,6 @@ AI 직원을 하나씩 오픈소스로 만들고 있어요. 필요한 직원부�
 <tr><td width="34%" valign="top"><b>영상 편집 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-video-motion"><code>connect-ai-video-motion</code></a></td><td valign="top">내 영상을 주면 몸을 피해서 빈자리에 모션그래픽을 넣어 줘요.</td></tr>
 <tr><td width="34%" valign="top"><b>모션그래픽 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-motion"><code>connect-ai-motion</code></a></td><td valign="top">글 몇 줄 주면 모션그래픽 영상을 만들어 줘요. 찍은 영상은 없어도 돼요.</td></tr>
 <tr><td width="34%" valign="top"><b>마케팅팀</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">내 브라우저에서 24시간 댓글, 리스닝, 업로드를 맡아요.</td></tr>
-<tr><td width="34%" valign="top"><b>상품사진 직원</b> · <b>지금 보는 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-product-photo"><code>connect-ai-product-photo</code></a></td><td valign="top">휴대폰으로 찍은 상품 사진을 주면 플랫폼마다 올릴 사진을 폴더로 만들어 줘요.</td></tr>
+<tr><td width="34%" valign="top"><b>상품사진 직원</b> · <b>지금 보는 직원</b><br><a href="https://github.com/wonseokjung/connect-ai-product-photo"><code>connect-ai-product-photo</code></a></td><td valign="top">휴대폰으로 찍은 상품 사진을 주면 플랫폼마다 올릴 사진을 만들어서 폴더별로 정리해 줘요.</td></tr>
 </table>
 <!-- team:end -->

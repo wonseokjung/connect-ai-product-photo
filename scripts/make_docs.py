@@ -177,7 +177,8 @@ def hero():
     cut = fit_h(cut, 168)
     tiles = []
     for prod, plat, theme in [("orange-juice", "coupang_main", "white"), ("orange-juice", "instagram_feed", "silk"), ("orange-juice", "tiktok", "splash"),
-                              ("orange-juice", "youtube_thumb", "splash"), ("sage-mug", "instagram_feed", "window"), ("cedar-candle", "instagram_feed", "marble")]:
+                              ("orange-juice", "youtube_thumb", "silk"), ("sage-mug", "instagram_feed", "window"), ("cedar-candle", "instagram_feed", "marble"),
+                              ("cedar-candle", "tiktok", "stone"), ("sage-mug", "youtube_thumb", "wood")]:
         f = out_file(prod, plat, theme)
         if f:
             tiles.append((prod, plat, Image.open(f).convert("RGB")))
@@ -264,7 +265,7 @@ def hero():
 def statuses():
     import re
     st = {}
-    for f in glob.glob(os.path.join(SHOW, "*.log")):
+    for f in sorted(glob.glob(os.path.join(SHOW, "*.log")), key=lambda f: not os.path.basename(f).startswith("run1_")):  # latest run wins
         for line in open(f):
             m = re.match(r"\s*(ok|CHECK|FAIL)\s+(\S+\.jpg).*?(?:IoU ([\d.]+))?\s*$", line)
             if m:
@@ -273,32 +274,38 @@ def statuses():
 
 
 def caught():
-    """Images the check flagged: shown on the page as proof the check works, never in the gallery."""
+    """Before/after of the self-check: docs/showcase/ghost_before.jpg is a frozen frame from the first showcase run
+    (a ghost mug the check flagged); ghost_after.jpg is the same scene after the tool tried another seed."""
     st = statuses()
-    out = []
-    for name, (s, iou) in sorted(st.items()):
-        if s == "ok":
-            continue
-        hits = glob.glob(os.path.join(SHOW, "*", "out", "*", "*", name))
-        if not hits:
-            continue
-        im = Image.open(hits[0]).convert("RGB")
-        im.thumbnail((1000, 1000))
-        d = ImageDraw.Draw(im)
-        f = MONO(26)
-        txt = f"{s}  placement IoU {iou}" if iou else s
-        w = d.textlength(txt, font=f)
-        d.rounded_rectangle([18, 18, 18 + w + 28, 18 + 46], 10, fill=(11, 10, 9))
-        d.text((32, 27), txt, font=f, fill=(242, 180, 90))
-        im.save(os.path.join(OUT, "caught_" + name), quality=88)
-        out.append(("caught_" + name, iou))
-    return out
+    name = "sage-mug_tiktok_wood.jpg"
+    hits = glob.glob(os.path.join(SHOW, "*", "out", "*", "*", name))
+    if not hits or not os.path.exists(os.path.join(OUT, "ghost_before.jpg")):
+        return None
+    im = Image.open(hits[0]).convert("RGB")
+    im.thumbnail((1000, 1000))
+    d = ImageDraw.Draw(im)
+    f = MONO(26)
+    txt = f"ok  IoU {st.get(name, ('', '?'))[1]}"
+    w = d.textlength(txt, font=f)
+    d.rounded_rectangle([18, 18, 18 + w + 28, 18 + 46], 10, fill=(11, 10, 9))
+    d.text((32, 27), txt, font=f, fill=(120, 214, 170))
+    im.save(os.path.join(OUT, "ghost_after.jpg"), quality=88)
+    b = Image.open(os.path.join(OUT, "ghost_before.jpg")).convert("RGB")
+    a = im.resize(b.size)
+    pair = Image.new("RGB", (b.width * 2 + 12, b.height), (11, 10, 9))
+    pair.paste(b, (0, 0)); pair.paste(a, (b.width + 12, 0))
+    pair.save(os.path.join(OUT, "ghost_pair.jpg"), quality=86)
+    flagged = sum(1 for f in glob.glob(os.path.join(SHOW, "[!r]*.log")) for line in open(f) if "trying another seed" in line and " 0.0 s " in line)
+    left = sum(1 for v in st.values() if v[0] != "ok")
+    return flagged, left
 
 
 def gallery():
     st = statuses()
+    shutil.rmtree(os.path.join(OUT, "gallery"), ignore_errors=True)
+    os.makedirs(os.path.join(OUT, "gallery"))
     for f in glob.glob(os.path.join(SHOW, "*", "out", "*", "*", "*.jpg")):
-        if st.get(os.path.basename(f), ("ok",))[0] != "ok":
+        if "/_work/" in f or "/_agent/" in f or st.get(os.path.basename(f), ("ok",))[0] != "ok":
             continue
         im = Image.open(f).convert("RGB")
         im.thumbnail((720, 720))
@@ -326,7 +333,6 @@ if __name__ == "__main__":
     label_zoom(); print("label_zoom")
     tree(); print("tree")
     gallery(); print("gallery")
-    print("caught", caught())
     hero(); print("hero")
 
 
@@ -369,11 +375,13 @@ code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.92em;color:var(--
 .wide{width:100%;display:block;border-radius:14px;border:1px solid var(--faint)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{border-bottom:1px solid var(--faint);padding:10px 8px;text-align:left;vertical-align:top}th{font-weight:400;color:var(--goldhi);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .agent{border:1px solid var(--faint);border-radius:14px;padding:20px;background:var(--bg2);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .agent q{font-size:18px;quotes:none}
 footer{margin:64px 0 40px;padding-top:26px;border-top:1px solid var(--faint);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 footer img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--faint)}footer p{margin:0;color:var(--dim);font-size:14px}footer b{color:var(--ink);font-weight:400}
-@media (max-width:860px){.hero,.two{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.pairs{grid-template-columns:1fr}}
+@media (max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.pairs{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.cmd{max-width:100%}}
+.cmd span{min-width:0}body{overflow-x:hidden}
 """
 
 
@@ -383,10 +391,13 @@ def page(timing):
     pair_html = "".join(
         f'<div class="pair"><div class="ims"><img loading="lazy" src="showcase/gallery/{p}_phone.jpg" alt="{p} phone photo"><img loading="lazy" src="showcase/gallery/{p}_{pl}_{t}.jpg" alt="{p} {pl}"></div><p>{p}: phone photo, then <code>{pl}</code> with the {t} scene</p></div>'
         for p, pl, t in pairs if os.path.exists(os.path.join(OUT, "gallery", f"{p}_{pl}_{t}.jpg")))
-    st = statuses()
-    caught_imgs = sorted((f for f in os.listdir(OUT) if f.startswith("caught_")), key=lambda f: float(st.get(f[7:], ("", "1"))[1] or 1))
-    caught_html = "".join(f'<img class="wide" loading="lazy" src="showcase/{f}" alt="flagged image">' for f in caught_imgs[:2])
-    caught_sec = (f'<h2>The check caught this</h2><div class="two">{caught_html}<div><p>Image models sometimes draw a second copy of your product. Here they drew a second mug and a second bottle. The label check still passed, because the front product is your real pixels, but the placement check saw the extra shape and marked each image CHECK in <code>report.md</code>, and they stay out of the gallery below. With comfy the tool now tries one more seed on its own when this happens and keeps the better scene: in the candle run a marble scene went from 0.77 to 0.85 and passed. These two were made before that retry existed.</p></div></div>' if caught_imgs else "")
+    cg = caught()
+    caught_sec = ""
+    if cg:
+        flagged, left = cg
+        caught_sec = (f'<h2>The check caught this, then fixed it</h2><div class="two"><div class="duo"><img class="wide" loading="lazy" src="showcase/ghost_before.jpg" alt="a second mug drawn behind the real one, flagged CHECK"><img class="wide" loading="lazy" src="showcase/ghost_after.jpg" alt="the same scene after another seed, ok"></div><div>'
+                      f'<p>Image models sometimes draw a second copy of your product behind the real one. The label check alone would pass it, because the front product is your real pixels. So every scene is also checked for a moved product (placement IoU) and for a second outline peeking out (ghost).</p>'
+                      f'<p>In the showcase, {flagged} of 24 scenes came back with a ghost or a moved product. With comfy the tool tries new seeds on its own and keeps the best scene: {flagged - left} came back clean. The last {left} stay CHECK in <code>report.md</code> and out of the gallery below. You look, then keep, drop, or run again.</p></div></div>')
     agent_sec = ('<h2>Engine agent: the image tool you already pay for</h2><div class="two"><img class="wide" loading="lazy" src="showcase/agent_codex.jpg" alt="scene made by Codex image tool"><div><p>The same juice, with the scene made by Codex\'s own image tool inside a ChatGPT subscription. Our tool wrote the canvas and the prompt, Codex made <code>scene.png</code>, and the second run pasted the real label back and checked it: label error 0, placement IoU 0.99. About 45 s for the agent, 12 s for the finish.</p></div></div>' if os.path.exists(os.path.join(OUT, "agent_codex.jpg")) else "")
     grid = "".join(f'<figure><img loading="lazy" src="showcase/gallery/{f}" alt="{f}"><figcaption>{f}</figcaption></figure>' for f in gal)
     html = f"""<!doctype html>
@@ -403,7 +414,7 @@ def page(timing):
 <div class="cmd"><span><i>$</i> npx connect-ai-product-photo demo</span><button data-copy="npx connect-ai-product-photo demo">Copy</button></div>
 <div class="cmd"><span><i>$</i> npx connect-ai-product-photo install-skill</span><button data-copy="npx connect-ai-product-photo install-skill">Copy</button></div>
 </div><div class="film"><video src="hero.mp4" poster="hero_poster.jpg" autoplay muted loop playsinline></video></div></section>
-<div class="facts"><div><b>10</b><span>platform presets, editable</span></div><div><b>4</b><span>engines: white, agent, comfy, gemini</span></div><div><b>0 won</b><span>white and your own ComfyUI, no limit</span></div><div><b>every image</b><span>label check + placement check</span></div></div>
+<div class="facts"><div><b>10</b><span>platform presets, editable</span></div><div><b>4</b><span>engines: white, agent, comfy, gemini</span></div><div><b>0 won</b><span>white and your own ComfyUI, no limit</span></div><div><b>every image</b><span>label, placement and ghost checks</span></div></div>
 <h2>How it works</h2>
 <div class="how"><div><b>1</b><h4>Drop photos</h4><p>Any number of phone photos in <code>input/</code>. The file name is the product name.</p></div>
 <div><b>2</b><h4>Pick platforms</h4><p><code>--for coupang,instagram,tiktok</code>. Coupang main images stay pure white.</p></div>
@@ -431,15 +442,16 @@ def page(timing):
 
 
 def timing_from_logs():
+    """One clean generation per number: first-run logs only, and not the summed line after a retry."""
     import re
-    scenes, ups = [], []
-    for f in glob.glob(os.path.join(SHOW, "*", "out", "report.md")):
-        pass
-    for f in glob.glob(os.path.join(SHOW, "*.log")):
+    scenes = []
+    for f in glob.glob(os.path.join(SHOW, "run1_*.log")):
+        prev = ""
         for line in open(f):
             m = re.search(r"4 scene\s+\S+ (\d+)x(\d+)\s+([\d.]+) s", line)
-            if m:
+            if m and "trying another seed" not in prev:
                 scenes.append(float(m.group(3)))
+            prev = line
     comfy = f"{min(scenes):.0f} to {max(scenes):.0f} s per scene (average {sum(scenes)/len(scenes):.0f} s, {len(scenes)} scenes), on one M5 Max Mac" if scenes else "see guide"
     return {"white": "about 0.2 s per image, plus about 3 s per photo for the cutout (CPU)", "comfy": comfy,
             "agent": "about 45 s per scene with Codex, then about 12 s to finish"}

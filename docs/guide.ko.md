@@ -37,7 +37,7 @@ npx connect-ai-product-photo run my-shop --for coupang,instagram
 | `--no-upscale` | comfy 전용. RealESRGAN 대신 그냥 크기 조정 |
 | `--paid-ok` | `--engine gemini` 쓸 때 꼭 넣어야 돼요 (유료라서요) |
 | `--steps 16` | comfy 전용. 샘플링 스텝 수 |
-| `--retries 1` | comfy 전용. 위치나 겹침 검사에 걸리면 다른 시드로 장면을 한 번 더 만들고 더 나은 걸 써요 (기본 1, 0이면 안 해요). agent랑 gemini는 알아서 다시 만들지 않아요 |
+| `--retries 1` | comfy 전용. 위치나 겹침 검사에 걸리면 다른 시드로 한 번 더 만들어서 더 나은 걸 써요 (기본 1회, 0으로 두면 다시 안 만들어요). agent랑 gemini는 알아서 다시 만들지 않아요 |
 | `--no-open` | 끝나고 한눈시트를 안 열어요 |
 
 다른 명령: `demo`, `init`, `platforms`, `themes`, `doctor`, `install-skill`, `remove-skill`.
@@ -91,7 +91,7 @@ Claude Code는 이미지 도구가 없어서 `white`나 `comfy`를 쓰시면 돼
 
 **comfy** 내 컴퓨터 ComfyUI + FLUX Klein 모델이에요. ComfyUI HTTP API로만 불러요. 모델 파일은 ComfyUI `models` 폴더에 넣으시면 돼요. FLUX Klein 모델(예: FLUX.2 [klein] 4B, Apache-2.0, VRAM 13 GB 정도), Qwen 텍스트 인코더, FLUX.2 VAE, 그리고 선택으로 `RealESRGAN_x4plus`요. 이름으로 찾아서 쓰고, 이름이 다르면 `COMFY_UNET`, `COMFY_CLIP`, `COMFY_CLIP_TYPE`, `COMFY_VAE`, `COMFY_UPSCALER`로 알려 주시면 돼요. `doctor --comfy-url <주소>` 하면 뭘 찾았는지 보여 줘요.
 
-직접 잰 시간이에요. 맥 스튜디오(M5 Max), FLUX.2 [klein] 4B, 16스텝 기준으로 장면 하나에 정사각형 88~125초, 피드(4:5) 120~130초, 세로(9:16) 105~130초 걸렸어요. 다시 덮기, 검사, 크기 조정은 사진 한 장에 1초 정도예요. 더 작은 맥에서는 더 걸리고, `--steps 8` 하면 시간이 반으로 줄어드는 대신 디테일이 조금 부드러워져요.
+직접 잰 시간이에요. 맥 스튜디오(M5 Max), FLUX.2 [klein] 4B, 16스텝 기준으로 장면 하나에 정사각형 88~125초, 피드(4:5) 120~130초, 세로(9:16) 105~130초 걸렸어요. 진짜 상품 다시 덮기, 검사, 크기 조정은 사진 한 장에 1초 정도예요. 더 작은 맥에서는 더 걸리고, `--steps 8` 하면 시간이 반으로 줄어드는 대신 디테일이 조금 부드러워져요.
 
 **gemini** 내 API 키로 구글 이미지 모델을 써요. `export GEMINI_API_KEY=...` 하고 `--engine gemini --paid-ok`. 장당 유료예요(구글 가격 페이지, 2026-11-24에 읽은 기준 1K 이미지 한 장에 약 0.034~0.067달러, 돌리기 전에 꼭 확인하세요). Gemini 사진에는 눈에 안 보이는 SynthID 워터마크가 들어가요. 키는 구글로만 가고 화면에도 파일에도 안 남아요.
 
