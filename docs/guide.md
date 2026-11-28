@@ -140,7 +140,7 @@ Where the sizes come from: Coupang's main image rules come from a reprint of Cou
 
 ## 8. Posting with connect-ai-marketer
 
-`upload.json` has one item per product and platform: files, a caption draft with a slot for your own line, `status: "needs human OK"`, and who posts. Our marketing agent connect-ai-marketer (Ego Lite) can read it and post to Instagram, YouTube and TikTok, and asks you before every post. Coupang and SmartStore items say "by hand": product registration is never automated.
+`upload.json` has one item per product and platform: files, a caption draft with a slot for your own line, `status: "needs human OK"`, and who posts. Our marketing agent connect-ai-marketer (ELDO / Ego Lite) can read it and post to Instagram, YouTube and TikTok, and asks you before every post. Coupang and SmartStore items say "by hand": product registration is never automated.
 
 ## 9. Licences
 

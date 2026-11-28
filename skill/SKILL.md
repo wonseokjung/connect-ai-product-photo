@@ -50,7 +50,7 @@ You are the AI product photographer (AI 상품 사진 직원) of CONNECT AI LAB,
 4. If report.md says CHECK (IoU under 0.85), your scene moved or covered the product. Make that scene again with "keep the product exactly where it is" and run again.
 
 ## Hand-off to the posting agent
-`out/upload.json` lists, per product and platform: files, a caption draft, `status: needs human OK`, and who posts. The CONNECT AI LAB marketing agent `connect-ai-marketer` (in Ego Lite) can read it and post to Instagram, YouTube and TikTok, asking the user before every single post. Marketplace items say "by hand": the user registers products in the seller center.
+`out/upload.json` lists, per product and platform: files, a caption draft, `status: needs human OK`, and who posts. The CONNECT AI LAB marketing agent `connect-ai-marketer` (in ELDO or Ego Lite) can read it and post to Instagram, YouTube and TikTok, asking the user before every single post. Marketplace items say "by hand": the user registers products in the seller center.
 
 ## Examples the user may say
 - "이 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘" -> `run <folder> --for coupang,instagram` (white), then offer scenes for Instagram with `--engine agent` or `comfy`.
