@@ -101,7 +101,7 @@ Claude Code는 이미지 도구가 없어서 `white`나 `comfy`를 쓰시면 돼
 
 ## 7. 올리기
 
-`upload.json`을 저희 AI 마케팅 에이전트 connect-ai-marketer(ELDO · Ego Lite)한테 넘기시면 인스타그램, 유튜브, 틱톡에 올리는데, 매번 올리기 전에 물어봐요. 쿠팡이랑 스마트스토어는 "by hand"라고 적혀 있어요. 상품 등록은 절대 자동으로 안 해요.
+`upload.json`을 저희 마케팅 AI 에이전트 connect-ai-marketer(ELDO · Ego Lite)한테 넘기시면 인스타그램, 유튜브, 틱톡에 올리는데, 매번 올리기 전에 물어봐요. 쿠팡이랑 스마트스토어는 "by hand"라고 적혀 있어요. 상품 등록은 절대 자동으로 안 해요.
 
 ## 8. 라이선스
 
