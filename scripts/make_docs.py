@@ -403,14 +403,14 @@ def page(timing):
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>connect-ai-product-photo</title>
-<meta name="description" content="Your AI product photo employee. Phone photos in, platform folders out. Open source by CONNECT AI LAB.">
+<meta name="description" content="Your AI product photo agent. Phone photos in, platform folders out. Open source by CONNECT AI LAB.">
 <style>{PAGE_CSS}</style></head><body><div class="wrap">
 <header><div class="brand"><b>CONNECT AI LAB</b> · open source</div>
 <nav><a href="https://github.com/wonseokjung/connect-ai-product-photo">GitHub</a><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a><a href="https://www.aicitybuilders.com/vibecoding">Course</a></nav></header>
 <section class="hero"><div>
 <div class="kicker">Open source by CONNECT AI LAB</div>
 <h1>Phone photos in.<br><em>Platform folders out.</em></h1>
-<p class="lead">Your AI product photo employee. Drop in phone photos of your products, pick your platforms, and get a folder of ready images for each one. The label stays sharp, because it is your real photo.<span class="ko">휴대폰 사진 넣고 플랫폼만 고르시면, 플랫폼마다 폴더로 나와요.</span></p>
+<p class="lead">Your AI product photo agent. Drop in phone photos of your products, pick your platforms, and get a folder of ready images for each one. The label stays sharp, because it is your real photo.<span class="ko">휴대폰 사진 넣고 플랫폼만 고르시면, 플랫폼마다 폴더로 나와요.</span></p>
 <div class="cmd"><span><i>$</i> npx connect-ai-product-photo demo</span><button data-copy="npx connect-ai-product-photo demo">Copy</button></div>
 <div class="cmd"><span><i>$</i> npx connect-ai-product-photo install-skill</span><button data-copy="npx connect-ai-product-photo install-skill">Copy</button></div>
 </div><div class="film"><video src="hero.mp4" poster="hero_poster.jpg" autoplay muted loop playsinline></video></div></section>
@@ -434,7 +434,7 @@ def page(timing):
 <h2>Every image from the showcase run</h2><div class="grid">{grid}</div>
 <h2>Ask your agent</h2>
 <div class="agent"><q>make product photos for coupang and instagram from the photos in this folder</q><button data-copy="make product photos for coupang and instagram from the photos in this folder">Copy prompt</button></div>
-<footer><img src="brand/jay.jpg" alt="AI Mentor Jay"><p><b>Made by AI Mentor Jay</b> · CONNECT AI LAB<br>I build AI employees like this one in the open, one by one.<br><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">Visual Vibe Coding</a> · <a href="https://github.com/wonseokjung">More open source</a> · MIT</p></footer>
+<footer><img src="brand/jay.jpg" alt="AI Mentor Jay"><p><b>Made by AI Mentor Jay</b> · CONNECT AI LAB<br>I build AI agents like this one in the open, one by one.<br><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">Visual Vibe Coding</a> · <a href="https://github.com/wonseokjung">More open source</a> · MIT</p></footer>
 </div>
 <script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{{try{{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';b.classList.add('done');setTimeout(()=>{{b.textContent=b.dataset.copy.startsWith('npx')?'Copy':'Copy prompt';b.classList.remove('done')}},1600)}}catch(e){{}}}})</script>
 </body></html>"""

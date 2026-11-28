@@ -24,7 +24,7 @@ const ENGINES = ['white', 'agent', 'comfy', 'gemini'];
 
 function hello() {
   log(banner());
-  log('  ' + 'Your AI product photo employee. ' + gold('Phone photos in, platform folders out.') + dimmed('  휴대폰 사진 넣으면, 플랫폼별 폴더로 나와요'));
+  log('  ' + 'Your AI product photo agent. ' + gold('Phone photos in, platform folders out.') + dimmed('  휴대폰 사진 넣으면, 플랫폼별 폴더로 나와요'));
   log('');
 }
 
