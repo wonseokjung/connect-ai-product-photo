@@ -2,14 +2,14 @@
 
 <p align="center">
   <b>CONNECT AI LAB</b> · 모두를 위한 AI 교육 · AI education for everyone<br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
+  <a href="https://wonseokjung.github.io/connect-ai-product-photo/"><b>라이브 페이지</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
 </p>
 
 # connect-ai-product-photo
 
 **상품사진 AI 자동화 에이전트예요. 휴대폰으로 찍은 상품 사진을 폴더에 넣고 플랫폼만 고르시면, 플랫폼마다 바로 올릴 수 있는 사진이 폴더로 나오는 거예요. 라벨은 내 사진을 그대로 쓰거든요. 그래서 글자가 안 뭉개져요.**
 
-[![휴대폰 사진을 넣으면 플랫폼별 폴더로 나와요](docs/hero.webp)](docs/index.html)
+[![휴대폰 사진을 넣으면 플랫폼별 폴더로 나와요](docs/hero.webp)](https://wonseokjung.github.io/connect-ai-product-photo/)
 
 ## 시작
 
