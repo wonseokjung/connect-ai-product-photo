@@ -2,14 +2,14 @@
 
 <p align="center">
   <b>CONNECT AI LAB</b> · AI education for everyone · 모두를 위한 AI 교육<br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">Course: Visual Vibe Coding</a> · <a href="README.ko.md">한국어</a>
+  <a href="https://wonseokjung.github.io/connect-ai-product-photo/"><b>Live page</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">Course: Visual Vibe Coding</a> · <a href="README.ko.md">한국어</a>
 </p>
 
 # connect-ai-product-photo
 
 **Your AI product photo automation agent. Drop in phone photos of your products, pick your platforms, and get a folder of ready images for each one. The label stays sharp, because it is your real photo.**
 
-[![Phone photos in, platform folders out](docs/hero.webp)](docs/index.html)
+[![Phone photos in, platform folders out](docs/hero.webp)](https://wonseokjung.github.io/connect-ai-product-photo/)
 
 ## Start
 
