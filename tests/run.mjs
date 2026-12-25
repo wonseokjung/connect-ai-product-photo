@@ -313,6 +313,12 @@ async function photoFile(dir, name, opts) {
   ok(`package: ${files.length} files, ${(bytes / 1e6).toFixed(1)} MB, no home paths, emails, keys, model weights, co-author lines or other company names`);
 }
 
+{ // the next command we print works in a folder whose name has a space
+  const out = execFileSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'init', '내 가게'], {encoding: 'utf8', cwd: tmp});
+  assert.ok(out.includes('run "내 가게" --for'), out);
+  ok('init: a folder name with a space is quoted in the next command');
+}
+
 { // Google shut the preview image models down on 2026-06-25: the default must be a stable one, and the guide must say the same
   const {DEFAULT_MODEL} = await import(path.join(KIT, 'lib/engines/gemini.mjs'));
   assert.ok(!/preview/.test(DEFAULT_MODEL), DEFAULT_MODEL);

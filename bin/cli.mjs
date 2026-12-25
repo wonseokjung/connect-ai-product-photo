@@ -20,6 +20,7 @@ const opt = (n, d = null) => {
 const pos = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--') && VALUE_FLAGS.includes(argv[i - 1].slice(2))));
 const cmd = flag('help') || argv.includes('-h') ? 'help' : flag('version') || argv.includes('-v') ? 'version' : pos[0] || 'help';
 const log = (...a) => console.log(...a);
+const q = (f) => (/^[\w@%+=:,./-]+$/.test(f) ? f : JSON.stringify(f)); // a path as you can paste it
 const ENGINES = ['white', 'agent', 'comfy', 'gemini'];
 
 function hello() {
@@ -110,7 +111,7 @@ async function main() {
       const {sheets, gal} = await runJob(input, path.join(dir, 'out'), {engine: 'white'});
       openFile(sheets[0] || gal);
       log('');
-      log(`  Next: put your own photos in ${path.join(dir, 'input')} and run  ${RUN} run ${path.relative(process.cwd(), dir) || '.'}`);
+      log(`  Next: put your own photos in ${path.join(dir, 'input')} and run  ${RUN} run ${q(path.relative(process.cwd(), dir) || '.')}`);
       fs.mkdirSync(path.join(dir, 'input'), {recursive: true});
       return;
     }
@@ -125,7 +126,7 @@ async function main() {
       }
       log(`  input/       put your phone photos here: one file per product (orange-juice.jpg), or one folder per product with several angles`);
       log('');
-      log(`  Then: ${RUN} run ${path.relative(process.cwd(), dir) || '.'} --for coupang,instagram`);
+      log(`  Then: ${RUN} run ${q(path.relative(process.cwd(), dir) || '.')} --for coupang,instagram`);
       return;
     }
     case 'run': {
