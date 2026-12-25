@@ -313,6 +313,13 @@ async function photoFile(dir, name, opts) {
   ok(`package: ${files.length} files, ${(bytes / 1e6).toFixed(1)} MB, no home paths, emails, keys, model weights, co-author lines or other company names`);
 }
 
+{ // Google shut the preview image models down on 2026-06-25: the default must be a stable one, and the guide must say the same
+  const {DEFAULT_MODEL} = await import(path.join(KIT, 'lib/engines/gemini.mjs'));
+  assert.ok(!/preview/.test(DEFAULT_MODEL), DEFAULT_MODEL);
+  assert.ok(fs.readFileSync(path.join(KIT, 'docs/guide.md'), 'utf8').includes('`' + DEFAULT_MODEL + '`'));
+  ok('gemini: the default model is one Google still serves');
+}
+
 { // every command we print can be typed: GitHub, open to npm 12, never the npm name nobody published
   const read = (d) => fs.readdirSync(path.join(KIT, d), {recursive: true}).filter((f) => /\.(md|mjs|html)$/.test(f)).map((f) => path.join(d, f));
   for (const f of ['README.md', 'README.ko.md', ...['bin', 'lib', 'skill', 'docs'].flatMap(read)]) if (fs.existsSync(path.join(KIT, f)))

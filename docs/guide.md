@@ -111,7 +111,7 @@ Paste back, check and resize add about 1 s per platform image. One scene is shar
 <!--/timing-->
 
 ### gemini
-Google's image model with your own key: `export GEMINI_API_KEY=...`, then `--engine gemini --paid-ok`. It is paid per image (Google's pricing page, read 2026-11-24: about US$0.034 to 0.067 per 1K image depending on the model; check the page before you run). Model: `gemini-3.1-flash-image-preview`, or set `GEMINI_IMAGE_MODEL`. Gemini images carry an invisible SynthID watermark. Your key goes only to Google and is never printed or saved. Read Google's terms before sending product photos.
+Google's image model with your own key: `export GEMINI_API_KEY=...`, then `--engine gemini --paid-ok`. It is paid per image (Google's pricing page, read 2026-11-24: about US$0.034 to 0.067 per 1K image depending on the model; check the page before you run). Model: `gemini-3.1-flash-image`, or set `GEMINI_IMAGE_MODEL`. Gemini images carry an invisible SynthID watermark. Your key goes only to Google and is never printed or saved. Read Google's terms before sending product photos.
 
 ## 6. Platforms
 
