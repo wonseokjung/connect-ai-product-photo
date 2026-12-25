@@ -313,5 +313,13 @@ async function photoFile(dir, name, opts) {
   ok(`package: ${files.length} files, ${(bytes / 1e6).toFixed(1)} MB, no home paths, emails, keys, model weights, co-author lines or other company names`);
 }
 
+{ // every command we print can be typed: GitHub, open to npm 12, never the npm name nobody published
+  const read = (d) => fs.readdirSync(path.join(KIT, d), {recursive: true}).filter((f) => /\.(md|mjs|html)$/.test(f)).map((f) => path.join(d, f));
+  for (const f of ['README.md', 'README.ko.md', ...['bin', 'lib', 'skill', 'docs'].flatMap(read)]) if (fs.existsSync(path.join(KIT, f)))
+    assert.ok(!/npx (connect-ai-product-photo|\$\{KIT_NAME\}|github:)/.test(fs.readFileSync(path.join(KIT, f), 'utf8')), f);
+  assert.match(execFileSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'help'], {encoding: 'utf8'}), /means: npx --allow-git=root github:wonseokjung\/connect-ai-product-photo/);
+  ok('every printed command is the GitHub one, open to npm 12');
+}
+
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(`\n  ${n} passed`);

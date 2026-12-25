@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {KIT, KIT_NAME, VERSION} from '../lib/name.mjs';
+import {KIT, KIT_NAME, VERSION, RUN} from '../lib/name.mjs';
 import {banner, gold, dimmed} from '../lib/banner.mjs';
 
 // sharp loads a JSON file in a way Node 20 calls experimental; that note is not for our users
@@ -72,13 +72,15 @@ async function runJob(input, out, extra = {}) {
 }
 
 const HELP = `
-  npx ${KIT_NAME} demo                 try it on three example photos (white engine, no AI)
-  npx ${KIT_NAME} init [folder]        make input/ plus platforms.json and themes.json you can edit
-  npx ${KIT_NAME} run [folder]         every photo in <folder>/input -> <folder>/out
-  npx ${KIT_NAME} install-skill        add the agent skill (Claude Code, Codex, Antigravity, Cursor)
-  npx ${KIT_NAME} platforms            list the platform presets
-  npx ${KIT_NAME} themes               list the scene themes
-  npx ${KIT_NAME} doctor               what is ready on this computer
+  ${KIT_NAME} below means: ${RUN}
+
+  ${KIT_NAME} demo                 try it on three example photos (white engine, no AI)
+  ${KIT_NAME} init [folder]        make input/ plus platforms.json and themes.json you can edit
+  ${KIT_NAME} run [folder]         every photo in <folder>/input -> <folder>/out
+  ${KIT_NAME} install-skill        add the agent skill (Claude Code, Codex, Antigravity, Cursor)
+  ${KIT_NAME} platforms            list the platform presets
+  ${KIT_NAME} themes               list the scene themes
+  ${KIT_NAME} doctor               what is ready on this computer
 
   run options
     --for coupang,instagram,...       platforms or channels (default all). See: platforms
@@ -108,7 +110,7 @@ async function main() {
       const {sheets, gal} = await runJob(input, path.join(dir, 'out'), {engine: 'white'});
       openFile(sheets[0] || gal);
       log('');
-      log(`  Next: put your own photos in ${path.join(dir, 'input')} and run  npx ${KIT_NAME} run ${path.relative(process.cwd(), dir) || '.'}`);
+      log(`  Next: put your own photos in ${path.join(dir, 'input')} and run  ${RUN} run ${path.relative(process.cwd(), dir) || '.'}`);
       fs.mkdirSync(path.join(dir, 'input'), {recursive: true});
       return;
     }
@@ -123,7 +125,7 @@ async function main() {
       }
       log(`  input/       put your phone photos here: one file per product (orange-juice.jpg), or one folder per product with several angles`);
       log('');
-      log(`  Then: npx ${KIT_NAME} run ${path.relative(process.cwd(), dir) || '.'} --for coupang,instagram`);
+      log(`  Then: ${RUN} run ${path.relative(process.cwd(), dir) || '.'} --for coupang,instagram`);
       return;
     }
     case 'run': {

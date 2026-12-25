@@ -7,7 +7,7 @@ description: Turn phone photos of products into platform-ready product images, o
 
 You prepare product images. You never post or upload anything, and you never register products on a marketplace.
 The kit is at the path in `.connect-ai-product-photo.json` next to this file (`kit`). Run its CLI with `node <kit>/bin/cli.mjs`.
-If that folder is gone, use the `run` line in the same file instead (for example `npx connect-ai-product-photo@0.1.0 run <folder>`).
+If that folder is gone, use the `run` line in the same file instead (for example `npx --allow-git=root github:wonseokjung/connect-ai-product-photo run <folder>`).
 Talk to the user in their language.
 
 <!-- connect-ai-lab:brand -->

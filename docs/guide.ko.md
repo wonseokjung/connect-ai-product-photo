@@ -14,14 +14,14 @@ my-shop/
       side.jpg
 ```
 
-`npx connect-ai-product-photo init my-shop` 하시면 이 구조랑 `platforms.json`, `themes.json`까지 만들어 줘요.
+`npx --allow-git=root github:wonseokjung/connect-ai-product-photo init my-shop` 하시면 이 구조랑 `platforms.json`, `themes.json`까지 만들어 줘요.
 
 잘 나오는 사진은 이런 거예요. 상품이 프레임 안에 다 들어오고, 라벨이 정면을 보고, 빛이 부드럽고, 앞을 가리는 게 없는 사진이요. 배경은 상관없어요. 아이폰 HEIC 파일은 못 읽어요. JPG로 내보내시거나 카메라 설정을 "높은 호환성"으로 바꾸시면 돼요.
 
 ## 2. 실행
 
 ```bash
-npx connect-ai-product-photo run my-shop --for coupang,instagram
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo run my-shop --for coupang,instagram
 ```
 
 | 옵션 | 하는 일 |

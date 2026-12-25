@@ -14,15 +14,15 @@
 ## 시작
 
 ```bash
-npx connect-ai-product-photo demo
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo demo
 ```
 
-예제 휴대폰 사진 세 장으로 돌려 보시면 플랫폼용 사진 30장이 나오고, 한눈시트가 저절로 열려요. AI도 계정도 필요 없거든요. Node.js 20.9 이상만 있으면 돼요. 처음에 설치할지 물어보면 y 누르시면 되고, 처음 한 번은 누끼 모델(224 MB)을 내려받느라 1분 정도 걸려요.
+예제 휴대폰 사진 세 장으로 돌려 보시면 플랫폼용 사진 30장이 나오고, 한눈시트가 저절로 열려요. AI도 계정도 필요 없거든요. Node.js 20.9 이상이랑 [Git](https://git-scm.com)만 있으면 돼요. 처음에 설치할지 물어보면 y 누르시면 되고, 처음 한 번은 누끼 모델(224 MB)을 내려받느라 1분 정도 걸려요.
 
 에이전트(Claude Code, Codex, Antigravity, Cursor)에서 쓰시려면 이렇게 하시면 돼요.
 
 ```bash
-npx connect-ai-product-photo install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo install-skill
 ```
 
 그다음에 휴대폰 사진을 폴더 하나에 넣고, 그 폴더에서 에이전트를 열어서 "이 폴더 사진으로 쿠팡이랑 인스타용 상품 사진 만들어 줘" 이렇게 한번 말해 보세요.
@@ -54,9 +54,9 @@ npx connect-ai-product-photo install-skill
 | `gemini` | 내 API 키로 쓰는 구글 이미지 모델 | 장당 유료 (약 0.03~0.07달러) | 구글 쪽 속도에 따라 달라요 |
 
 ```bash
-npx connect-ai-product-photo init my-shop        # 그다음 my-shop/input 에 사진을 넣으세요
-npx connect-ai-product-photo run my-shop --for coupang,instagram
-npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo init my-shop        # 그다음 my-shop/input 에 사진을 넣으세요
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo run my-shop --for coupang,instagram
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
 ```
 
 ## 플랫폼
@@ -85,7 +85,7 @@ npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy -
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>

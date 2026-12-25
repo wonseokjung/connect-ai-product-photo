@@ -14,15 +14,15 @@
 ## Start
 
 ```bash
-npx connect-ai-product-photo demo
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo demo
 ```
 
-Three example phone photos become 30 platform images, and the sheet opens by itself. No AI and no account needed. You need Node.js 20.9 or newer. The first time, npx asks to install the package (press y) and the cutout model downloads once (224 MB), so give it a minute.
+Three example phone photos become 30 platform images, and the sheet opens by itself. No AI and no account needed. You need Node.js 20.9 or newer and [Git](https://git-scm.com). The first time, npx asks to install the package (press y) and the cutout model downloads once (224 MB), so give it a minute.
 
 With your agent (Claude Code, Codex, Antigravity, Cursor):
 
 ```bash
-npx connect-ai-product-photo install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo install-skill
 ```
 
 Put your phone photos in a folder, open your agent in that folder, and say "make product photos for coupang and instagram from the photos in this folder".
@@ -54,9 +54,9 @@ Put your phone photos in a folder, open your agent in that folder, and say "make
 | `gemini` | Google's image model with your own API key | paid per image (about US$0.03 to 0.07) | depends on Google |
 
 ```bash
-npx connect-ai-product-photo init my-shop        # then put your photos in my-shop/input
-npx connect-ai-product-photo run my-shop --for coupang,instagram
-npx connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo init my-shop        # then put your photos in my-shop/input
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo run my-shop --for coupang,instagram
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo run my-shop --for instagram,tiktok --engine comfy --themes silk,stone
 ```
 
 ## Platforms
@@ -85,7 +85,7 @@ I build AI agents like this one in the open, one by one, and show how on YouTube
 <!-- team:start -->
 ## CONNECT AI LAB's AI Agent Team (14) · ELDO Browser
 
-I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>

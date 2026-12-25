@@ -411,8 +411,8 @@ def page(timing):
 <div class="kicker">Open source by CONNECT AI LAB</div>
 <h1>Phone photos in.<br><em>Platform folders out.</em></h1>
 <p class="lead">Your AI product photo agent. Drop in phone photos of your products, pick your platforms, and get a folder of ready images for each one. The label stays sharp, because it is your real photo.<span class="ko">휴대폰 사진 넣고 플랫폼만 고르시면, 플랫폼마다 폴더로 나와요.</span></p>
-<div class="cmd"><span><i>$</i> npx connect-ai-product-photo demo</span><button data-copy="npx connect-ai-product-photo demo">Copy</button></div>
-<div class="cmd"><span><i>$</i> npx connect-ai-product-photo install-skill</span><button data-copy="npx connect-ai-product-photo install-skill">Copy</button></div>
+<div class="cmd"><span><i>$</i> npx --allow-git=root github:wonseokjung/connect-ai-product-photo demo</span><button data-copy="npx --allow-git=root github:wonseokjung/connect-ai-product-photo demo">Copy</button></div>
+<div class="cmd"><span><i>$</i> npx --allow-git=root github:wonseokjung/connect-ai-product-photo install-skill</span><button data-copy="npx --allow-git=root github:wonseokjung/connect-ai-product-photo install-skill">Copy</button></div>
 </div><div class="film"><video src="hero.mp4" poster="hero_poster.jpg" autoplay muted loop playsinline></video></div></section>
 <div class="facts"><div><b>10</b><span>platform presets, editable</span></div><div><b>4</b><span>engines: white, agent, comfy, gemini</span></div><div><b>0 won</b><span>white and your own ComfyUI, no limit</span></div><div><b>every image</b><span>label, placement and ghost checks</span></div></div>
 <h2>How it works</h2>

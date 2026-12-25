@@ -14,14 +14,14 @@ my-shop/
       side.jpg
 ```
 
-`npx connect-ai-product-photo init my-shop` makes this for you, plus `platforms.json` and `themes.json` you can edit.
+`npx --allow-git=root github:wonseokjung/connect-ai-product-photo init my-shop` makes this for you, plus `platforms.json` and `themes.json` you can edit.
 
 Photos that work best: the whole product in the frame, the label facing the camera, soft light, nothing standing in front of it. The background does not matter. iPhone HEIC files are not read: export as JPG, or set the camera to Most Compatible.
 
 ## 2. Run
 
 ```bash
-npx connect-ai-product-photo run my-shop --for coupang,instagram
+npx --allow-git=root github:wonseokjung/connect-ai-product-photo run my-shop --for coupang,instagram
 ```
 
 | Option | What it does |
